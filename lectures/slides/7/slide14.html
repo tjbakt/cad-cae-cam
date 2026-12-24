@@ -1,0 +1,105 @@
+<!-- ===== Тема 8. Слайд 14. Вспомогательный вид (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s14 .cols{display:grid;grid-template-columns:520px 1fr;gap:24px}
+    #s14 svg{width:100%;height:410px;background:#fff;border:2px solid var(--ink);fill:none;stroke:var(--ink);stroke-width:2;user-select:none}
+    #s14 svg text{stroke:none;fill:var(--ink);font-size:22px;font-style:italic}
+    #s14 .edge{stroke:var(--amber);stroke-width:5}
+    #s14 .aux{cursor:move;touch-action:none}
+    #s14 .link{stroke:var(--blue);stroke-width:1;stroke-dasharray:12 4 3 4}
+    #s14 .free .link{display:none}
+    #s14 ol{margin:0 0 12px;padding-left:22px;font-size:18px;line-height:1.55}
+    #s14 .sw{display:flex;gap:8px;margin-bottom:8px}
+    #s14 .sw button{flex:1;font:inherit;font-size:16px;padding:8px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:6px;cursor:pointer}
+    #s14 .sw button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+    #s14 .info{font-size:17px;margin:0 0 8px;min-height:74px;border-left:6px solid var(--amber)}
+</style>
+
+<div class="cols">
+    <svg id="s14-svg" viewBox="0 0 520 410">
+        <path d="M246 170H196V130A95 95 0 1 1 324 130V170H274V137A78 78 0 1 0 246 137Z"/>
+        <path class="edge" d="M196 170H246M274 170H324"/>
+        <path d="M260 215V185M254 196L260 185L266 196"/>
+        <text class="letter" x="272" y="208">B</text>
+        <path class="link" d="M260 220V400"/>
+        <g class="aux" id="s14-aux">
+            <rect x="165" y="265" width="190" height="80" fill="#fff"/>
+            <path d="M196 265V345M246 265V345M274 265V345M324 265V345"/>
+            <text class="letter" x="252" y="252">B</text>
+        </g>
+    </svg>
+
+    <div>
+        <ol id="s14-steps"></ol>
+        <div class="sw">
+            <button data-free="0" data-t="tied"></button>
+            <button data-free="1" data-t="free"></button>
+        </div>
+        <p class="c info" id="s14-info"></p>
+        <div class="sw">
+            <button data-l="B" data-t="lat"></button>
+            <button data-l="Б" data-t="cyr"></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    I18N.add('s14', {
+        ru: {
+            steps:'<li>Панель «Чертеж» → <b>Вспомогательный вид</b></li><li>Выбрать справочную кромку: нижнюю линию «Хомута»</li><li>Разместить вид под главным</li><li><b>Ctrl</b> — отцепить и переместить</li><li>Щёлкнуть стрелку и изменить букву</li>',
+            tied:'С привязкой', free:'Отцепленный (Ctrl)', lat:'B — автоматически', cyr:'Б — кириллица',
+            i0:'<b>Вид привязан к главному</b> и перемещается только по вертикали. Перетащите его мышью.',
+            i1:'<b>Связь выравнивания снята</b>: вид перемещается в любое место. Связь с моделью сохраняется. Перетащите его мышью.'
+        },
+        uz: {
+            steps:'<li>«Чертеж» paneli → <b>Вспомогательный вид</b></li><li>Tayanch qirrani tanlash: «Xomut»ning pastki chizigʻi</li><li>Koʻrinishni asosiy koʻrinish ostiga joylashtirish</li><li><b>Ctrl</b> — ajratib koʻchirish</li><li>Strelkani bosib harfni oʻzgartirish</li>',
+            tied:'Bogʻlangan', free:'Ajratilgan (Ctrl)', lat:'B — avtomatik', cyr:'Б — kirill',
+            i0:'<b>Koʻrinish asosiy koʻrinishga bogʻlangan</b> va faqat vertikal boʻyicha siljiydi. Sichqoncha bilan torting.',
+            i1:'<b>Tekislash bogʻlanishi olib tashlandi</b>: koʻrinish istalgan joyga koʻchadi. Model bilan aloqa saqlanadi. Sichqoncha bilan torting.'
+        }
+    });
+
+    (function () {
+        const svg = document.getElementById('s14-svg'), aux = document.getElementById('s14-aux');
+        const modes = document.querySelectorAll('#s14 [data-free]'), letters = document.querySelectorAll('#s14 [data-l]');
+        let free = false, letter = 'B', x = 0, y = 0, start = null;
+
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const point = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+
+        function draw() {
+            aux.setAttribute('transform', `translate(${x} ${y})`);
+            svg.classList.toggle('free', free);
+            modes.forEach(b => b.classList.toggle('on', (b.dataset.free === '1') === free));
+            letters.forEach(b => b.classList.toggle('on', b.dataset.l === letter));
+            svg.querySelectorAll('.letter').forEach(t => t.textContent = letter);
+            document.getElementById('s14-info').innerHTML = I18N.t('s14', free ? 'i1' : 'i0');
+            document.getElementById('s14-steps').innerHTML = I18N.t('s14', 'steps');
+        }
+        const setFree = v => { free = v; if (!free) x = 0; draw(); };
+
+        aux.onpointerdown = e => {
+            if (e.ctrlKey) setFree(true);
+            const p = point(e);
+            start = { x: p.x - x, y: p.y - y };
+            aux.setPointerCapture(e.pointerId);
+        };
+        aux.onpointermove = e => {
+            if (!start) return;
+            const p = point(e);
+            if (free) x = clamp(p.x - start.x, -160, 160);
+            y = clamp(p.y - start.y, -35, 60);
+            draw();
+        };
+        aux.onpointerup = aux.onpointercancel = () => start = null;
+
+        modes.forEach(b => b.onclick = () => { b.blur(); setFree(b.dataset.free === '1'); });
+        letters.forEach(b => b.onclick = () => { b.blur(); letter = b.dataset.l; draw(); });
+        document.addEventListener('slidechange', e => {
+            if (e.detail.n !== 14) return;
+            x = y = 0; letter = 'B'; setFree(false);
+        });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

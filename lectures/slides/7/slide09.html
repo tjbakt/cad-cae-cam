@@ -1,0 +1,119 @@
+<!-- ===== Тема 8. Слайд 9. Компоновка видов и размеры (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s9 .cols{display:grid;grid-template-columns:520px 1fr;gap:24px}
+    #s9 svg{width:100%;height:370px;background:#fff;border:2px solid var(--ink);fill:none}
+    #s9 .part{stroke:var(--ink);stroke-width:2.5}
+    #s9 .d{cursor:pointer;outline:none}
+    #s9 .d path{stroke:var(--blue);stroke-width:1.3}
+    #s9 .d .hit{stroke:transparent;stroke-width:18}
+    #s9 .d text{fill:var(--blue-d);stroke:none;font-size:20px;font-style:italic}
+    #s9 .d:hover path:not(.hit),#s9 .d.on path:not(.hit){stroke-width:3}
+    #s9 .d.on text{font-weight:700}
+    #s9 svg.warn .bad path:not(.hit){stroke:var(--amber);stroke-width:3}
+    #s9 svg.warn .bad text{fill:#a15c00;font-weight:700}
+    #s9 ol{margin:0 0 12px;padding-left:22px;font-size:18px;line-height:1.55}
+    #s9 .info{min-height:112px;margin:0 0 10px;font-size:18px;border-left:6px solid var(--amber)}
+    #s9 .btn{font-size:16px;padding:9px 18px}
+</style>
+
+<div class="cols">
+    <svg id="s9-svg" viewBox="0 0 520 370">
+        <path class="part" d="M246 285H196V210A95 95 0 1 1 324 210V285H274V217A78 78 0 1 0 246 217V285Z"/>
+
+        <g class="d bad" data-k="dia" tabindex="0">
+            <path d="M205 195L385 15H430"/><path class="hit" d="M205 195L385 15H430"/>
+            <text x="388" y="36">Ø35</text>
+        </g>
+        <g class="d" data-k="h" tabindex="0">
+            <path d="M265 140H400M330 285H400M390 140V285"/><path class="hit" d="M390 140V285"/>
+            <text x="398" y="218">30</text>
+        </g>
+        <g class="d" data-k="gap" tabindex="0">
+            <path d="M246 290V312M274 290V312M246 306H274"/><path class="hit" d="M246 306H274"/>
+            <text x="254" y="301">6</text>
+        </g>
+        <g class="d" data-k="lug" tabindex="0">
+            <path d="M324 290V312M274 306H324"/><path class="hit" d="M288 306H324"/>
+            <text x="289" y="301">10</text>
+        </g>
+        <g class="d" data-k="w" tabindex="0">
+            <path d="M196 290V350M324 312V350M196 342H324"/><path class="hit" d="M196 342H324"/>
+            <text x="248" y="336">45</text>
+        </g>
+        <g class="d bad" data-k="rad" tabindex="0">
+            <path d="M197 214L95 175H45"/><path class="hit" d="M197 214L95 175H45"/>
+            <text x="48" y="168">R10</text>
+        </g>
+        <g class="d bad" data-k="ch" tabindex="0">
+            <path d="M197 284L120 320H30"/><path class="hit" d="M197 284L120 320H30"/>
+            <text x="32" y="312">0,25 · 45°</text>
+        </g>
+    </svg>
+
+    <div>
+        <ol id="s9-steps"></ol>
+        <p class="c info" id="s9-info"></p>
+        <button class="btn" id="s9-warn" data-t="warn"></button>
+    </div>
+</div>
+
+<script>
+    I18N.add('s9', {
+        ru: {
+            steps:'<li>Переместить виды мышью на свои места</li><li><b>Вставка → Элементы модели → OK</b></li><li>Лишний размер: выделить и нажать <b>Delete</b></li><li>Недостающий: <b>Автоматическое нанесение размеров</b></li>',
+            start:'Нажмите на любой размер «Хомута». Затем найдите те, что требуют внимания.',
+            warn:'Показать требующие внимания',
+            dia:'<b>Ø35</b> — внутренний диаметр. ⚠ Размерная линия слишком длинная: подтяните текст ближе к виду.',
+            h:'<b>30</b> — расстояние от центра кольца до торца ножек. Расположен читаемо.',
+            gap:'<b>6</b> — зазор между ножками.',
+            lug:'<b>10</b> — ширина ножки. Проверьте, не повторяется ли этот размер на другом виде.',
+            w:'<b>45</b> — габарит по ножкам. Больший размер ставят дальше от контура.',
+            rad:'<b>R10</b> — радиус перехода. ⚠ Длинная выноска: переместите её ближе к скруглению.',
+            ch:'<b>Фаска.</b> ⚠ Размеры 0,25 и 45° из эскиза пришли раздельно. По ГОСТ 2.307 фаску под 45° записывают как <b>0,25×45°</b>.'
+        },
+        uz: {
+            steps:'<li>Koʻrinishlarni sichqoncha bilan joyiga koʻchirish</li><li><b>Вставка → Элементы модели → OK</b></li><li>Ortiqcha oʻlcham: belgilab <b>Delete</b> bosish</li><li>Yetishmayotgani: <b>Автоматическое нанесение размеров</b></li>',
+            start:'«Xomut»ning istalgan oʻlchamini bosing. Soʻng eʼtibor talab qiladiganlarini toping.',
+            warn:'Eʼtibor talab qiladiganlarini koʻrsatish',
+            dia:'<b>Ø35</b> — ichki diametr. ⚠ Oʻlcham chizigʻi juda uzun: matnni koʻrinishga yaqinroq suring.',
+            h:'<b>30</b> — halqa markazidan oyoqchalar chetigacha boʻlgan masofa. Oʻqishga qulay joylashgan.',
+            gap:'<b>6</b> — oyoqchalar orasidagi tirqish.',
+            lug:'<b>10</b> — oyoqcha kengligi. Bu oʻlcham boshqa koʻrinishda takrorlanmaganini tekshiring.',
+            w:'<b>45</b> — oyoqchalar boʻyicha gabarit. Kattaroq oʻlcham konturdan uzoqroqqa qoʻyiladi.',
+            rad:'<b>R10</b> — oʻtish radiusi. ⚠ Chiqarish chizigʻi uzun: uni yumaloqlashga yaqinroq suring.',
+            ch:'<b>Faska.</b> ⚠ Eskizdan 0,25 va 45° oʻlchamlari alohida kelgan. GOST 2.307 boʻyicha 45° faska <b>0,25×45°</b> koʻrinishida yoziladi.'
+        }
+    });
+
+    (function () {
+        const svg = document.getElementById('s9-svg'), info = document.getElementById('s9-info');
+        const dims = svg.querySelectorAll('.d');
+        let key = 'start';
+
+        const draw = () => {
+            info.innerHTML = I18N.t('s9', key);
+            document.getElementById('s9-steps').innerHTML = I18N.t('s9', 'steps');
+        };
+        const pick = d => {
+            key = d.dataset.k;
+            dims.forEach(x => x.classList.toggle('on', x === d));
+            draw();
+        };
+
+        dims.forEach(d => {
+            d.addEventListener('click', () => { d.blur(); pick(d); });
+            d.addEventListener('keydown', e => { if (e.key === 'Enter') pick(d); });
+        });
+        document.getElementById('s9-warn').onclick = e => { e.target.blur(); svg.classList.toggle('warn'); };
+        document.addEventListener('slidechange', e => {
+            if (e.detail.n !== 9) return;
+            key = 'start';
+            svg.classList.remove('warn');
+            dims.forEach(x => x.classList.remove('on'));
+            draw();
+        });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

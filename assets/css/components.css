@@ -1,0 +1,19 @@
+/* Рамка листа по мотивам ЕСКД: широкое поле слева под подшивку */
+#stage::after{content:"";position:absolute;inset:10px 10px 10px 30px;border:2px solid var(--ink);opacity:.35;pointer-events:none}
+
+/* Общие компоненты слайдов */
+.slide h2{color:var(--blue-d)}
+.g{display:grid;gap:14px;margin:12px 0}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.c{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:19px;line-height:1.4}
+
+/* Опрос и мини-тест: <div class="q"><button data-ok="1">…</button></div> */
+.q button{display:block;width:100%;text-align:left;font:18px var(--font);padding:9px 14px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.q button.y{background:#d5f0e4;border-color:var(--green)}
+.q button.n{background:#fbe3d6;border-color:#c0492b}
+
+/* Чек-лист: <ul class="check"><li><label><input type="checkbox">…</label></li></ul> */
+.check{list-style:none;padding:0}.check label{display:flex;gap:12px;align-items:center;cursor:pointer}
+.check input{width:20px;height:20px}
+
+table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1px solid var(--line);padding:6px 12px;font-size:19px}

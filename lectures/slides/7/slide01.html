@@ -1,0 +1,82 @@
+<!-- ===== Тема 8. Слайд 1. Титульный + карта лекции (RU / UZ) ===== -->
+<style>
+  #s1 .view{height:100%;display:flex;flex-direction:column}
+  #s1 .view[hidden]{display:none}
+  #s1 .subject{font-size:22px;color:var(--blue);font-weight:600;max-width:800px;margin:20px 0 0}
+  #s1 h1{font-size:62px;color:var(--blue-d);max-width:900px;margin:44px 0 30px}
+  #s1 .btn{font-size:20px;align-self:flex-start}
+  #s1 .stamp{margin-top:auto;align-self:flex-end;width:660px;display:grid;grid-template-columns:150px 1fr 90px 90px;
+    gap:2px;background:var(--ink);border:2px solid var(--ink)}
+  #s1 .stamp span{background:var(--paper);padding:8px 12px;font-size:16px;display:flex;align-items:center}
+  #s1 .stamp .k{color:var(--mute)}
+  #s1 .wide{grid-column:span 3}
+  #s1 h2{margin:0 0 18px}
+  #s1 .map{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  #s1 .map button{font:inherit;color:var(--ink);text-align:left;background:#fff;border:2px solid var(--line);
+    border-left:8px solid var(--blue);border-radius:6px;padding:22px 24px;min-height:200px;cursor:pointer;
+    display:flex;flex-direction:column;gap:10px}
+  #s1 .map button:hover{border-color:var(--blue);background:#eef4fa}
+  #s1 .map b{font-size:24px;line-height:1.25}
+  #s1 .map span{font-size:18px;line-height:1.4;color:var(--mute)}
+  #s1 .map small{font-size:16px;color:var(--blue);font-weight:600;margin-top:auto}
+  #s1 .back{margin-top:auto}
+</style>
+
+<div class="view" id="s1-title">
+  <p class="subject" data-t="subject"></p>
+  <h1 data-t="title"></h1>
+  <button class="btn" id="s1-open" data-t="open"></button>
+  <div class="stamp">
+    <span class="k" data-t="k1"></span><span class="wide" data-t="v1"></span>
+    <span class="k" data-t="k2"></span><span data-t="v2"></span><span class="k" data-t="k3"></span><span>7</span>
+    <span class="k" data-t="k4"></span><span data-t="v4"></span><span class="k" data-t="k5"></span><span>19</span>
+  </div>
+</div>
+
+<div class="view" id="s1-map" hidden>
+  <h2 data-t="mapH"></h2>
+  <div class="map">
+    <button data-slide="2"><b data-t="b1"></b><span data-t="d1"></span><small data-t="r1"></small></button>
+    <button data-slide="7"><b data-t="b2"></b><span data-t="d2"></span><small data-t="r2"></small></button>
+    <button data-slide="11"><b data-t="b3"></b><span data-t="d3"></span><small data-t="r3"></small></button>
+    <button data-slide="14"><b data-t="b4"></b><span data-t="d4"></span><small data-t="r4"></small></button>
+  </div>
+  <button class="btn back" id="s1-close" data-t="close"></button>
+</div>
+
+<script>
+I18N.add('s1', {
+  ru: {
+    subject:'Системы CAD/CAE/CAM в проектировании технологических процессов',
+    title:'Формирование чертежа в SolidWorks', open:'Открыть план лекции',
+    k1:'Цель занятия', v1:'Научиться создавать по 3D-модели ассоциативный чертёж по ЕСКД',
+    k2:'Тип занятия', v2:'Лекция', k3:'Тема', k4:'Деталь-пример', v4:'Хомут (Хомут.sldprt)', k5:'Слайдов',
+    mapH:'План лекции', close:'Вернуться к титулу',
+    b1:'1. Ассоциативность и подготовка по ЕСКД', d1:'Связь модели и чертежа, шрифты ГОСТ, шаблоны, форматки и настройка путей.', r1:'Слайды 2–6',
+    b2:'2. Создание чертежа и видов', d2:'Выбор формата, построение и компоновка видов, размеры и масштаб.', r2:'Слайды 7–10',
+    b3:'3. Управление документом', d3:'Дерево конструирования, основная надпись, удаление видов.', r3:'Слайды 11–13',
+    b4:'4. Дополнительные виды и листы', d4:'Вспомогательный и проекционный виды, листы, сохранение и рефлексия.', r4:'Слайды 14–19'
+  },
+  uz: {
+    subject:'Texnologik jarayonlarni loyihalashda CAD/CAE/CAM tizimlari',
+    title:'SolidWorks dasturida chizmani shakllantirish', open:'Maʼruza rejasini ochish',
+    k1:'Maqsad', v1:'3D-model asosida ESKD boʻyicha assotsiativ chizma yaratishni oʻrganish',
+    k2:'Mashgʻulot turi', v2:'Maʼruza', k3:'Mavzu', k4:'Namuna detal', v4:'Xomut (Хомут.sldprt)', k5:'Slaydlar',
+    mapH:'Maʼruza rejasi', close:'Titul sahifasiga qaytish',
+    b1:'1. Assotsiativlik va ESKD boʻyicha tayyorgarlik', d1:'Model va chizma bogʻliqligi, GOST shriftlari, shablonlar, formatlar va yoʻllarni sozlash.', r1:'2–6-slaydlar',
+    b2:'2. Chizma va koʻrinishlarni yaratish', d2:'Format tanlash, koʻrinishlarni qurish va joylashtirish, oʻlchamlar va masshtab.', r2:'7–10-slaydlar',
+    b3:'3. Hujjatni boshqarish', d3:'Konstruksiyalash daraxti, asosiy yozuv, koʻrinishlarni oʻchirish.', r3:'11–13-slaydlar',
+    b4:'4. Qoʻshimcha koʻrinishlar va varaqlar', d4:'Yordamchi va proyeksion koʻrinishlar, varaqlar, saqlash va refleksiya.', r4:'14–19-slaydlar'
+  }
+});
+
+(function () {
+  const title = document.getElementById('s1-title'), map = document.getElementById('s1-map');
+  const show = on => { title.hidden = on; map.hidden = !on; };
+  document.getElementById('s1-open').onclick = e => { e.target.blur(); show(true); };
+  document.getElementById('s1-close').onclick = e => { e.target.blur(); show(false); };
+  map.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => { b.blur(); Presentation.go(+b.dataset.slide); });
+  // при возврате на слайд снова показываем титул
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 1) show(false); });
+})();
+</script>

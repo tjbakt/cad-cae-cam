@@ -1,0 +1,87 @@
+<!-- ===== Тема 8. Слайд 18. Сохранение и переход к оформлению (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s18 .cols{display:grid;grid-template-columns:420px 1fr;gap:24px}
+    #s18 .save{background:#fff;border:2px solid var(--line);border-left:8px solid var(--blue);border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:18px;line-height:1.5}
+    #s18 .save code{display:block;font-size:24px;margin:8px 0}
+    #s18 .next{font-size:18px;line-height:1.45;margin:0;border-left:6px solid var(--amber)}
+    #s18 .panel{background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 20px;transition:border-color .3s}
+    #s18 .panel.ready{border-color:var(--green)}
+    #s18 h3{margin:0;font-size:21px;color:var(--blue-d)}
+    #s18 .check{margin:6px 0 10px}
+    #s18 .check li{border-bottom:1px solid var(--line)}
+    #s18 .check label{font-size:17px;line-height:1.3;padding:8px 0}
+    #s18 .check input{flex:none}
+    #s18 .status{margin:0;font-size:18px;font-weight:600}
+</style>
+
+<div class="cols">
+    <div>
+        <div class="save">
+            <span data-t="save"></span>
+            <code>Хомут.slddrw</code>
+            <span data-t="name"></span>
+        </div>
+        <p class="c next" data-t="next"></p>
+    </div>
+
+    <div class="panel" id="s18-panel">
+        <h3 data-t="head"></h3>
+        <ul class="check">
+            <li><label><input type="checkbox"><span data-t="k1"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k2"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k3"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k4"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k5"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k6"></span></label></li>
+        </ul>
+        <p class="status" id="s18-status"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s18', {
+        ru: {
+            save:'<b>Файл → Сохранить</b> или кнопка на панели «Стандартная»',
+            name:'Имя предлагается по названию модели. При следующих сохранениях оно не запрашивается.',
+            next:'<b>Дальше — раздел 4.2, оформление чертежа.</b> На том же «Хомуте» рассмотрим возможности SolidWorks по оформлению.',
+            head:'Готов ли чертёж к оформлению и проверке?',
+            k1:'Формат листа выбран правильно (ESKD_a3_1)',
+            k2:'Видов достаточно, чтобы прочитать форму детали',
+            k3:'Размеры нанесены полно, без повторов и пересечений',
+            k4:'Масштаб указан, отличающийся — у своего вида',
+            k5:'Основная надпись заполнена',
+            k6:'Чертёж сохранён, связь с моделью не потеряна',
+            done:'✓ Можно переходить к оформлению', count:'Проверено'
+        },
+        uz: {
+            save:'<b>Файл → Сохранить</b> yoki «Стандартная» panelidagi tugma',
+            name:'Nom model nomi boʻyicha taklif qilinadi. Keyingi saqlashlarda soʻralmaydi.',
+            next:'<b>Keyingisi — 4.2-boʻlim, chizmani rasmiylashtirish.</b> Oʻsha «Xomut» misolida SolidWorks imkoniyatlarini koʻramiz.',
+            head:'Chizma rasmiylashtirish va tekshirishga tayyormi?',
+            k1:'Varaq formati toʻgʻri tanlangan (ESKD_a3_1)',
+            k2:'Koʻrinishlar detal shaklini oʻqish uchun yetarli',
+            k3:'Oʻlchamlar toʻliq, takrorlanish va kesishishlarsiz qoʻyilgan',
+            k4:'Masshtab koʻrsatilgan, farqlisi oʻz koʻrinishi yonida',
+            k5:'Asosiy yozuv toʻldirilgan',
+            k6:'Chizma saqlangan, model bilan aloqa yoʻqolmagan',
+            done:'✓ Rasmiylashtirishga oʻtish mumkin', count:'Tekshirildi'
+        }
+    });
+
+    (function () {
+        const boxes = [...document.querySelectorAll('#s18 .check input')];
+
+        function draw() {
+            const n = boxes.filter(b => b.checked).length;
+            const ready = n === boxes.length;
+            document.getElementById('s18-panel').classList.toggle('ready', ready);
+            document.getElementById('s18-status').textContent =
+                ready ? I18N.t('s18', 'done') : I18N.t('s18', 'count') + ': ' + n + ' / ' + boxes.length;
+        }
+
+        boxes.forEach(b => b.onchange = () => { b.blur(); draw(); });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

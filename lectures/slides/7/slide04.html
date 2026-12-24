@@ -1,0 +1,92 @@
+<!-- ===== Тема 8. Слайд 4. Шрифты ГОСТ 2.304-81 (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php -->
+<style>
+    #s4 .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+    #s4 p{font-size:20px;line-height:1.45;margin:0 0 14px}
+    #s4 .path{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:6px;padding:12px 16px;margin-bottom:14px}
+    #s4 .path span{display:block;font-size:16px;color:var(--mute);margin-bottom:4px}
+    #s4 .path code{font-size:21px}
+    #s4 .files{display:flex;gap:12px;margin-bottom:14px}
+    #s4 .files code{flex:1;text-align:center;font-size:20px;padding:14px;background:#fff;border:2px dashed var(--blue);border-radius:6px}
+    #s4 .panel{background:#fff;border:2px solid var(--line);border-radius:8px;padding:16px 20px;align-self:start;transition:border-color .3s}
+    #s4 .panel.ready{border-color:var(--green)}
+    #s4 h3{margin:0 0 6px;font-size:22px;color:var(--blue-d)}
+    #s4 .check{margin:8px 0 14px}
+    #s4 .check li{border-bottom:1px solid var(--line)}
+    #s4 .check label{font-size:18px;line-height:1.35;padding:10px 0}
+    #s4 .check input{flex:none}
+    #s4 .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+    #s4 .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+    #s4 .status{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18px;font-weight:600}
+    #s4 .status button{font:inherit;font-size:16px;font-weight:400;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+</style>
+
+<div class="cols">
+    <div>
+        <p data-t="intro"></p>
+        <div class="path"><span data-t="folder"></span><code>C:\Windows\Fonts</code></div>
+        <div class="files"><code>Gost_a.ttf</code><code>Gost_b.ttf</code></div>
+        <p class="c" data-t="note"></p>
+    </div>
+
+    <div class="panel" id="s4-panel">
+        <h3 data-t="head"></h3>
+        <ul class="check">
+            <li><label><input type="checkbox"><span data-t="k1"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k2"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k3"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k4"></span></label></li>
+            <li><label><input type="checkbox"><span data-t="k5"></span></label></li>
+        </ul>
+        <div class="bar"><i id="s4-bar"></i></div>
+        <div class="status"><span id="s4-status"></span><button id="s4-reset" data-t="reset"></button></div>
+    </div>
+</div>
+
+<script>
+    I18N.add('s4', {
+        ru: {
+            intro:'Начертание текста на чертеже должно соответствовать <b>ГОСТ 2.304-81</b> «Шрифты чертёжные». SolidWorks использует шрифты, установленные в <b>Windows</b>.',
+            folder:'Куда копировать шрифты из каталога «Шрифты ГОСТ»',
+            note:'В PDF путь проверки: Пуск → Настройка → Панель управления → Шрифты. В Windows 10/11: Параметры → Персонализация → Шрифты.',
+            head:'Готов ли компьютер к работе?',
+            k1:'Шрифты скопированы в системную папку Fonts',
+            k2:'В списке шрифтов есть Gost_a.ttf',
+            k3:'В списке шрифтов есть Gost_b.ttf',
+            k4:'SolidWorks перезапущен после установки',
+            k5:'Тестовая заметка на чертеже набрана шрифтом ГОСТ',
+            reset:'Сбросить', done:'Компьютер готов', count:'Выполнено'
+        },
+        uz: {
+            intro:'Chizmadagi matn shakli <b>GOST 2.304-81</b> «Chizma shriftlari» talabiga mos boʻlishi kerak. SolidWorks <b>Windows</b> tizimiga oʻrnatilgan shriftlardan foydalanadi.',
+            folder:'«Шрифты ГОСТ» katalogidagi shriftlar qayerga koʻchiriladi',
+            note:'PDFdagi tekshirish yoʻli: Пуск → Настройка → Панель управления → Шрифты. Windows 10/11 da: Sozlamalar → Shaxsiylashtirish → Shriftlar.',
+            head:'Kompyuter ishga tayyormi?',
+            k1:'Shriftlar tizimning Fonts papkasiga koʻchirildi',
+            k2:'Shriftlar roʻyxatida Gost_a.ttf bor',
+            k3:'Shriftlar roʻyxatida Gost_b.ttf bor',
+            k4:'Oʻrnatishdan soʻng SolidWorks qayta ishga tushirildi',
+            k5:'Chizmadagi sinov yozuvi GOST shriftida yozildi',
+            reset:'Tozalash', done:'Kompyuter tayyor', count:'Bajarildi'
+        }
+    });
+
+    (function () {
+        const boxes = [...document.querySelectorAll('#s4 .check input')];
+        const status = document.getElementById('s4-status');
+
+        function draw() {
+            const n = boxes.filter(b => b.checked).length;
+            const ready = n === boxes.length;
+            document.getElementById('s4-bar').style.width = (n / boxes.length * 100) + '%';
+            document.getElementById('s4-panel').classList.toggle('ready', ready);
+            status.textContent = ready ? I18N.t('s4', 'done') : I18N.t('s4', 'count') + ': ' + n + ' / ' + boxes.length;
+        }
+
+        // blur возвращает управление стрелками после щелчка
+        boxes.forEach(b => b.onchange = () => { b.blur(); draw(); });
+        document.getElementById('s4-reset').onclick = e => { e.target.blur(); boxes.forEach(b => b.checked = false); draw(); };
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

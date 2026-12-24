@@ -1,0 +1,110 @@
+<!-- ===== Тема 8. Слайд 16. Многолистовой чертёж и навигация (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s16 .cols{display:grid;grid-template-columns:540px 1fr;gap:24px}
+    #s16 .win{border:2px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+    #s16 .canvas{height:250px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--blue-d)}
+    #s16 .bar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:#eef0ea;border-top:1px solid var(--line)}
+    #s16 .bar button{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:5px 12px;cursor:pointer}
+    #s16 .bar button.on{background:var(--blue);color:#fff}
+    #s16 .how{font-size:17px;line-height:1.45;margin:12px 0 0}
+    #s16 h3{margin:0 0 6px;font-size:21px;color:var(--blue-d)}
+    #s16 .q button{font-size:17px;padding:8px 12px}
+    #s16 .why{font-size:17px;line-height:1.4;margin:10px 0 0;border-left:6px solid var(--amber)}
+</style>
+
+<div class="cols">
+    <div>
+        <div class="win">
+            <div class="canvas" id="s16-canvas"></div>
+            <div class="bar">
+                <button data-go="first">⏮</button>
+                <button data-go="prev">◀</button>
+                <button data-go="next">▶</button>
+                <button data-go="last">⏭</button>
+                <span id="s16-tabs"></span>
+                <button id="s16-add" data-t="add"></button>
+            </div>
+        </div>
+        <p class="how" data-t="how"></p>
+    </div>
+
+    <div>
+        <h3 data-t="question"></h3>
+        <div class="q">
+            <button data-ok="0" data-w="w1" data-t="o1"></button>
+            <button data-ok="1" data-w="w2" data-t="o2"></button>
+            <button data-ok="0" data-w="w3" data-t="o3"></button>
+            <button data-ok="1" data-w="w4" data-t="o4"></button>
+        </div>
+        <p class="c why" id="s16-why"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s16', {
+        ru: {
+            sheet:'Лист', add:'＋ Добавить лист',
+            how:'<b>Добавить:</b> правый щелчок по листу в дереве → <b>Добавить лист…</b> или кнопка внизу.<br><b>Перейти:</b> правый щелчок по листу → <b>Активизировать</b>, вкладки и кнопки навигации.',
+            question:'Когда детали или узлу нужен второй лист?',
+            o1:'Всегда, чтобы документация выглядела солиднее',
+            o2:'Виды и разрезы не помещаются без потери читаемости',
+            o3:'Чтобы повторить те же размеры крупнее',
+            o4:'Узел сложный: местные разрезы и выносные виды не входят на лист',
+            start:'Выберите верные варианты (их несколько).',
+            w1:'Количество листов не показатель качества.',
+            w2:'<b>Верно.</b> Но сначала проверьте, не поможет ли другой формат или масштаб.',
+            w3:'По ЕСКД размеры на чертеже не повторяют.',
+            w4:'<b>Верно.</b> На последующих листах используют основную надпись по форме 2а (ГОСТ 2.104).'
+        },
+        uz: {
+            sheet:'Varaq', add:'＋ Varaq qoʻshish',
+            how:'<b>Qoʻshish:</b> daraxtda varaqni oʻng tugma bilan bosing → <b>Добавить лист…</b> yoki pastdagi tugma.<br><b>Oʻtish:</b> varaqda oʻng tugma → <b>Активизировать</b>, yorliqlar va navigatsiya tugmalari.',
+            question:'Detal yoki uzelga ikkinchi varaq qachon kerak boʻladi?',
+            o1:'Har doim, hujjat salobatliroq koʻrinishi uchun',
+            o2:'Koʻrinish va qirqimlar oʻqilishi yomonlashmasdan sigʻmasa',
+            o3:'Oʻsha oʻlchamlarni yirikroq takrorlash uchun',
+            o4:'Uzel murakkab: mahalliy qirqim va chiqarma koʻrinishlar varaqqa sigʻmaydi',
+            start:'Toʻgʻri variantlarni tanlang (bir nechta).',
+            w1:'Varaqlar soni sifat koʻrsatkichi emas.',
+            w2:'<b>Toʻgʻri.</b> Ammo avval boshqa format yoki masshtab yordam bermasligini tekshiring.',
+            w3:'ESKD boʻyicha chizmada oʻlchamlar takrorlanmaydi.',
+            w4:'<b>Toʻgʻri.</b> Keyingi varaqlarda 2a shaklidagi asosiy yozuv ishlatiladi (GOST 2.104).'
+        }
+    });
+
+    (function () {
+        const tabs = document.getElementById('s16-tabs');
+        const answers = document.querySelectorAll('#s16 .q button');
+        let count = 1, active = 1, ans = 'start';
+
+        function draw() {
+            const name = n => I18N.t('s16', 'sheet') + n;
+            document.getElementById('s16-canvas').textContent = name(active);
+            tabs.innerHTML = '';
+            for (let n = 1; n <= count; n++) {
+                const b = document.createElement('button');
+                b.textContent = name(n);
+                b.className = n === active ? 'on' : '';
+                b.onclick = e => { e.stopPropagation(); active = n; draw(); };
+                tabs.appendChild(b);
+            }
+            document.getElementById('s16-why').innerHTML = I18N.t('s16', ans);
+        }
+
+        document.getElementById('s16-add').onclick = e => {
+            e.target.blur();
+            if (count < 4) active = ++count;
+            draw();
+        };
+        document.querySelectorAll('#s16 [data-go]').forEach(b => b.onclick = () => {
+            b.blur();
+            const to = { first: 1, prev: active - 1, next: active + 1, last: count }[b.dataset.go];
+            active = Math.min(count, Math.max(1, to));
+            draw();
+        });
+        answers.forEach(b => b.addEventListener('click', () => { b.blur(); ans = b.dataset.w; draw(); }));
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

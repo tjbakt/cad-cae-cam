@@ -1,0 +1,131 @@
+<!-- ===== Тема 8. Слайд 6. Тренажёр настройки путей (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия в окне SolidWorks не переводятся. -->
+<style>
+    #s6 .route{font-size:18px;margin:0 0 12px}
+    #s6 .wrap{display:grid;grid-template-columns:780px 1fr;gap:18px}
+    #s6 .win{background:#eef0ea;border:2px solid var(--blue);border-radius:8px;overflow:hidden;height:430px;display:flex;flex-direction:column}
+    #s6 .cap{background:var(--blue);color:#fff;padding:8px 14px;font-size:16px;font-weight:600}
+    #s6 .body{flex:1;display:grid;grid-template-columns:230px 1fr;gap:14px;padding:12px}
+    #s6 .nav{background:#fff;border:1px solid var(--line);padding:6px}
+    #s6 .nav div{font-size:15px;color:var(--mute);padding:5px 8px}
+    #s6 .z{display:block;font:inherit;font-size:15px;color:var(--ink);text-align:left;background:#fff;border:2px dashed var(--blue);border-radius:4px;padding:7px 10px;cursor:pointer;margin-bottom:10px;width:100%}
+    #s6 .z:hover{background:#e4eef8}
+    #s6 .z.on{border-style:solid;border-color:var(--amber);background:#fdf1d8}
+    #s6 .nav .z{margin:2px 0}
+    #s6 .page[hidden]{display:none}
+    #s6 label{display:block;font-size:14px;margin-bottom:3px}
+    #s6 .list{min-height:100px;font-family:monospace}
+    #s6 .foot{display:flex;justify-content:space-between;padding:0 12px 4px}
+    #s6 .foot .z{width:auto;min-width:110px;text-align:center}
+    #s6 .tip{align-self:start;background:#fff;border:2px solid var(--amber);border-radius:8px;padding:16px 18px;font-size:18px;line-height:1.45}
+    #s6 .tip.pop{animation:s6pop .3s}
+    #s6 .tip b{color:var(--blue-d)}
+    @keyframes s6pop{from{opacity:0;transform:translateX(-14px)}}
+</style>
+
+<p class="route" data-t="route"></p>
+
+<div class="wrap">
+    <div class="win">
+        <div class="cap" id="s6-cap"></div>
+        <div class="body">
+            <div class="nav">
+                <div>Общие</div><div>Чертежи</div><div>Цвета</div><div>Эскиз</div>
+                <button class="z" data-h="def" data-page="def">Шаблоны по умолчанию</button>
+                <button class="z" data-h="loc" data-page="loc">Месторасположение файлов</button>
+                <div>FeatureManager</div><div>Вид</div>
+            </div>
+
+            <div class="page" data-p="loc">
+                <label>Отобразить папки для:</label>
+                <button class="z" data-h="type" id="s6-type"></button>
+                <label>Папки:</label>
+                <button class="z list" data-h="list" id="s6-list"></button>
+                <button class="z" data-h="add">Добавить…</button>
+            </div>
+
+            <div class="page" data-p="def" hidden>
+                <label>Детали:</label><button class="z" data-h="part">…\templates\Деталь_ESKD.prtdot</button>
+                <label>Сборки:</label><button class="z" data-h="asm">…\templates\Сборка_ESKD.asmdot</button>
+                <label>Чертежи:</label><button class="z" data-h="drw">…\templates\Чертеж_ESKD.drwdot</button>
+                <button class="z" data-h="always">◉ Всегда использовать шаблоны по умолчанию</button>
+            </div>
+        </div>
+        <div class="foot">
+            <button class="z" data-h="reset">Сбросить все</button>
+            <button class="z" data-h="ok">OK</button>
+        </div>
+    </div>
+
+    <div class="tip" id="s6-tip"></div>
+</div>
+
+<script>
+    I18N.add('s6', {
+        ru: {
+            route:'<b>Инструменты → Параметры → Настройки пользователя.</b> Нажимайте на выделенные зоны окна.',
+            start:'Начните с раздела <b>«Месторасположение файлов»</b>, затем перейдите в «Шаблоны по умолчанию».',
+            loc:'<b>Месторасположение файлов.</b> Здесь SolidWorks узнаёт, в каких папках искать шаблоны и основные надписи.',
+            type:'<b>Тип файлов.</b> Нажимайте, чтобы переключить: «Шаблоны документов» и «Основные надписи». Путь добавляется для каждого отдельно.',
+            list:'<b>Список папок.</b> Добавленный путь должен появиться здесь. Проверьте букву диска и версию SolidWorks.',
+            add:'<b>Добавить.</b> Открывает «Обзор папок», где выбирают скопированную папку Templates или Format.',
+            def:'<b>Шаблоны по умолчанию.</b> Какой шаблон брать для новой детали, сборки и чертежа.',
+            part:'<b>Детали.</b> Кнопкой «…» выберите шаблон Деталь_ESKD.',
+            asm:'<b>Сборки.</b> Выберите шаблон Сборка_ESKD.',
+            drw:'<b>Чертежи.</b> Выберите шаблон Чертеж_ESKD.',
+            always:'<b>Всегда использовать.</b> Новый документ будет создаваться по выбранному шаблону без дополнительного вопроса.',
+            reset:'<b>Осторожно!</b> «Сбросить все» возвращает заводские настройки. В PDF так очищают старые пути, но пропадут и другие личные настройки.',
+            ok:'<b>OK.</b> Сохраняет изменения и закрывает окно.'
+        },
+        uz: {
+            route:'<b>Инструменты → Параметры → Настройки пользователя.</b> Oynaning belgilangan joylarini bosing.',
+            start:'<b>«Месторасположение файлов»</b> boʻlimidan boshlang, soʻng «Шаблоны по умолчанию» boʻlimiga oʻting.',
+            loc:'<b>Fayllar joylashuvi.</b> SolidWorks shablonlar va asosiy yozuvlarni qaysi papkalardan qidirishini shu yerda belgilaydi.',
+            type:'<b>Fayl turi.</b> «Шаблоны документов» va «Основные надписи» oʻrtasida almashtirish uchun bosing. Har biriga yoʻl alohida qoʻshiladi.',
+            list:'<b>Papkalar roʻyxati.</b> Qoʻshilgan yoʻl shu yerda koʻrinishi kerak. Disk harfi va SolidWorks versiyasini tekshiring.',
+            add:'<b>Qoʻshish.</b> Papkalarni koʻrish oynasini ochadi, unda koʻchirilgan Templates yoki Format papkasi tanlanadi.',
+            def:'<b>Birlamchi shablonlar.</b> Yangi detal, yigʻma va chizma uchun qaysi shablon olinishi belgilanadi.',
+            part:'<b>Detallar.</b> «…» tugmasi orqali Деталь_ESKD shablonini tanlang.',
+            asm:'<b>Yigʻmalar.</b> Сборка_ESKD shablonini tanlang.',
+            drw:'<b>Chizmalar.</b> Чертеж_ESKD shablonini tanlang.',
+            always:'<b>Doim ishlatish.</b> Yangi hujjat tanlangan shablon asosida qoʻshimcha soʻrovsiz yaratiladi.',
+            reset:'<b>Diqqat!</b> «Сбросить все» zavod sozlamalarini qaytaradi. PDFda eski yoʻllar shunday tozalanadi, ammo boshqa shaxsiy sozlamalar ham yoʻqoladi.',
+            ok:'<b>OK.</b> Oʻzgarishlarni saqlaydi va oynani yopadi.'
+        }
+    });
+
+    (function () {
+        const root = document.getElementById('s6-tip').parentNode;
+        const tip = document.getElementById('s6-tip');
+        const zones = root.querySelectorAll('.z');
+        const base = 'C:\\Program Files\\SolidWorks Corp\\SolidWorks\\Data\\Templates';
+        let key = 'start', page = 'loc', format = false;
+
+        function draw() {
+            tip.innerHTML = I18N.t('s6', key);
+            document.getElementById('s6-type').textContent = (format ? 'Основные надписи' : 'Шаблоны документов') + ' ▾';
+            document.getElementById('s6-list').textContent = base + (format ? '\\Format' : '');
+            document.getElementById('s6-cap').textContent = 'Настройки пользователя — ' + (page === 'loc' ? 'Месторасположение файлов' : 'Шаблоны по умолчанию');
+            root.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.p !== page);
+        }
+
+        zones.forEach(z => z.onclick = () => {
+            z.blur();
+            key = z.dataset.h;
+            if (z.dataset.page) page = z.dataset.page;
+            if (key === 'type') format = !format;
+            zones.forEach(x => x.classList.toggle('on', x === z));
+            draw();
+            tip.classList.remove('pop'); void tip.offsetWidth; tip.classList.add('pop');
+        });
+
+        document.addEventListener('slidechange', e => {
+            if (e.detail.n !== 6) return;
+            key = 'start'; page = 'loc'; format = false;
+            zones.forEach(x => x.classList.remove('on'));
+            draw();
+        });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

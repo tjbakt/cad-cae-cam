@@ -1,0 +1,91 @@
+<!-- ===== Тема 8. Слайд 17. Перенос и копирование видов (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s17 table{margin-bottom:14px}
+    #s17 td,#s17 th{font-size:17px;padding:7px 12px;text-align:left}
+    #s17 th{background:#e4eef8;color:var(--blue-d)}
+    #s17 tbody tr{cursor:pointer;outline:none}
+    #s17 tbody tr.on{background:#fdf1d8}
+    #s17 .demo{display:grid;grid-template-columns:1fr 1fr 250px;gap:14px}
+    #s17 .sheet{background:#fff;border:2px solid var(--ink);min-height:130px;padding:10px 14px;font-size:17px}
+    #s17 .sheet b{display:block;margin-bottom:8px}
+    #s17 .view{display:inline-block;border:2px solid var(--blue);background:#e4eef8;border-radius:4px;padding:14px 18px;margin-right:8px}
+    #s17 .view.new{animation:s17in .5s}
+    #s17 .run{display:flex;flex-direction:column;gap:8px}
+    #s17 .run .btn{font-size:16px;padding:9px}
+    @keyframes s17in{from{opacity:0;transform:translateX(-60px)}}
+</style>
+
+<table>
+    <thead><tr><th data-t="h1"></th><th data-t="h2"></th><th data-t="h3"></th></tr></thead>
+    <tbody>
+    <tr data-m="cut" tabindex="0"><td data-t="m1"></td><td data-t="a1"></td><td data-t="move"></td></tr>
+    <tr data-m="copy" tabindex="0"><td data-t="m2"></td><td data-t="a2"></td><td data-t="dup"></td></tr>
+    <tr data-m="drag" tabindex="0"><td data-t="m3"></td><td data-t="a3"></td><td data-t="move"></td></tr>
+    <tr data-m="ctrl" tabindex="0"><td data-t="m4"></td><td data-t="a4"></td><td data-t="dup"></td></tr>
+    </tbody>
+</table>
+
+<div class="demo">
+    <div class="sheet"><b data-t="s1"></b><span id="s17-a"></span></div>
+    <div class="sheet"><b data-t="s2"></b><span id="s17-b"></span></div>
+    <div class="run">
+        <button class="btn" id="s17-run" data-t="run"></button>
+        <button class="btn" id="s17-reset" data-t="reset"></button>
+    </div>
+</div>
+
+<p class="c" id="s17-info"></p>
+
+<script>
+    I18N.add('s17', {
+        ru: {
+            h1:'Способ', h2:'Действия', h3:'Результат',
+            m1:'Вырезать и вставить', a1:'Выбрать вид → Ctrl+X → активизировать Лист2 → Ctrl+V',
+            m2:'Копировать и вставить', a2:'Выбрать вид → Ctrl+C → активизировать Лист2 → Ctrl+V',
+            m3:'Перетаскивание в дереве', a3:'Перетащить значок вида на значок Лист2',
+            m4:'Перетаскивание с Ctrl', a4:'Удерживая Ctrl, перетащить значок на Лист2',
+            move:'Перенос', dup:'Копия', s1:'Лист1', s2:'Лист2', iso:'Изометрия',
+            run:'Выполнить', reset:'Сначала',
+            start:'Выберите способ в таблице и нажмите «Выполнить».',
+            r_move:'<b>Вид перенесён:</b> на Лист1 его больше нет. Ассоциативная связь с моделью сохранена.',
+            r_dup:'<b>Вид скопирован:</b> он есть на обоих листах. Обе копии связаны с моделью.'
+        },
+        uz: {
+            h1:'Usul', h2:'Amallar', h3:'Natija',
+            m1:'Qirqib olib qoʻyish', a1:'Koʻrinishni tanlash → Ctrl+X → 2-varaqni faollashtirish → Ctrl+V',
+            m2:'Nusxalab qoʻyish', a2:'Koʻrinishni tanlash → Ctrl+C → 2-varaqni faollashtirish → Ctrl+V',
+            m3:'Daraxtda sudrash', a3:'Koʻrinish belgisini 2-varaq belgisiga sudrash',
+            m4:'Ctrl bilan sudrash', a4:'Ctrl tugmasini bosib, belgini 2-varaqqa sudrash',
+            move:'Koʻchirish', dup:'Nusxa', s1:'1-varaq', s2:'2-varaq', iso:'Izometriya',
+            run:'Bajarish', reset:'Boshidan',
+            start:'Jadvaldan usulni tanlang va «Bajarish» tugmasini bosing.',
+            r_move:'<b>Koʻrinish koʻchirildi:</b> u 1-varaqda qolmadi. Model bilan assotsiativ aloqa saqlandi.',
+            r_dup:'<b>Koʻrinish nusxalandi:</b> u ikkala varaqda ham bor. Ikkala nusxa model bilan bogʻlangan.'
+        }
+    });
+
+    (function () {
+        const rows = document.querySelectorAll('#s17 tbody tr');
+        const a = document.getElementById('s17-a'), b = document.getElementById('s17-b');
+        let method = 'cut', done = false;
+
+        function draw() {
+            const move = method === 'cut' || method === 'drag';
+            const view = cls => '<span class="view ' + cls + '">' + I18N.t('s17', 'iso') + '</span>';
+            a.innerHTML = done && move ? '' : view('');
+            b.innerHTML = done ? view('new') : '';
+            rows.forEach(r => r.classList.toggle('on', r.dataset.m === method));
+            document.getElementById('s17-info').innerHTML = I18N.t('s17', done ? (move ? 'r_move' : 'r_dup') : 'start');
+        }
+
+        rows.forEach(r => {
+            r.onclick = () => { method = r.dataset.m; done = false; r.blur(); draw(); };
+            r.onkeydown = e => { if (e.key === 'Enter') r.click(); };
+        });
+        document.getElementById('s17-run').onclick = e => { e.target.blur(); done = true; draw(); };
+        document.getElementById('s17-reset').onclick = e => { e.target.blur(); done = false; draw(); };
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

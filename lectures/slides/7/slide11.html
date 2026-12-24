@@ -1,0 +1,95 @@
+<!-- ===== Тема 8. Слайд 11. Дерево конструирования чертежа (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия в дереве SolidWorks не переводятся. -->
+<style>
+    #s11 .lead{font-size:19px;margin:0 0 14px}
+    #s11 .cols{display:grid;grid-template-columns:300px 1fr;gap:22px}
+    #s11 .tree{background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px}
+    #s11 .tree button{display:block;width:100%;text-align:left;font:inherit;font-size:18px;color:var(--ink);background:none;border:0;border-radius:4px;padding:8px 10px;cursor:pointer}
+    #s11 .tree .l1{padding-left:26px}
+    #s11 .tree .l2{padding-left:52px}
+    #s11 .tree button.on{background:var(--blue);color:#fff}
+    #s11 svg{width:100%;height:300px;background:#fff;border:2px solid var(--line);border-radius:8px;fill:none;stroke:var(--ink);stroke-width:2}
+    #s11 svg g{transition:opacity .25s}
+    #s11 svg.dimmed g{opacity:.18}
+    #s11 svg.dimmed g.lit{opacity:1;stroke:var(--blue);stroke-width:3.5}
+    #s11 svg text{stroke:none;fill:var(--ink);font-size:16px}
+    #s11 .info{margin:12px 0 0;min-height:82px;font-size:18px;border-left:6px solid var(--amber)}
+</style>
+
+<p class="lead" data-t="lead"></p>
+
+<div class="cols">
+    <div class="tree">
+        <button data-k="doc" data-g="frame stamp note v1 v2 v3">▣ Хомут</button>
+        <button class="l1" data-k="note" data-g="note">🅰 Примечания</button>
+        <button class="l1" data-k="sheet" data-g="frame stamp v1 v2 v3">▤ Лист1</button>
+        <button class="l2" data-k="format" data-g="frame stamp">▦ Формат листа1</button>
+        <button class="l2" data-k="v1" data-g="v1">◫ Чертежный вид1</button>
+        <button class="l2" data-k="v2" data-g="v2">◫ Чертежный вид2</button>
+        <button class="l2" data-k="v3" data-g="v3">◫ Чертежный вид3</button>
+    </div>
+
+    <div>
+        <svg id="s11-sheet" viewBox="0 0 560 300" aria-hidden="true">
+            <g data-id="frame"><path d="M5 5H555V295H5ZM25 15H545V285H25Z"/></g>
+            <g data-id="stamp"><path d="M345 225H545V285H345ZM345 245H545M345 265H545M420 225V285"/></g>
+            <g data-id="v1"><path d="M108 112A40 40 0 1 1 132 112V132H123V114M108 112V132H117V114"/><circle cx="120" cy="75" r="31"/></g>
+            <g data-id="v2"><path d="M300 35H330V132H300ZM300 115H330"/><circle cx="315" cy="124" r="4"/></g>
+            <g data-id="v3"><path d="M80 180H160V210H80ZM111 180V210M129 180V210"/></g>
+            <g data-id="note"><path d="M330 190L370 165H385"/><text x="390" y="170" data-t="sample"></text></g>
+        </svg>
+        <p class="c info" id="s11-info"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s11', {
+        ru: {
+            lead:'<b>Дерево конструирования</b> — центр управления чертежом. Наведите курсор на элемент или нажмите на него.',
+            sample:'Заметка',
+            start:'Дерево показывает все листы и виды. Через него изменяют их свойства.',
+            doc:'<b>Документ чертежа.</b> Объединяет все листы, виды и примечания.',
+            note:'<b>Примечания.</b> Папка с примечаниями документа.',
+            sheet:'<b>Лист1.</b> Правый щелчок: добавить, копировать, удалить лист или изменить его свойства.',
+            format:'<b>Формат листа1.</b> Рамка и основная надпись. Правый щелчок → «Редактировать основную надпись».',
+            v1:'<b>Чертежный вид1.</b> Главный вид, родительский для проекционных.',
+            v2:'<b>Чертежный вид2.</b> Проекционный вид слева. Его можно скрыть, заблокировать или удалить.',
+            v3:'<b>Чертежный вид3.</b> Проекционный вид сверху. Связан с главным видом.'
+        },
+        uz: {
+            lead:'<b>Konstruksiyalash daraxti</b> chizmani boshqarish markazidir. Element ustiga kursorni olib boring yoki uni bosing.',
+            sample:'Izoh',
+            start:'Daraxt barcha varaq va koʻrinishlarni koʻrsatadi. Ularning xossalari shu yerdan oʻzgartiriladi.',
+            doc:'<b>Chizma hujjati.</b> Barcha varaqlar, koʻrinishlar va izohlarni birlashtiradi.',
+            note:'<b>Izohlar.</b> Hujjat izohlari papkasi.',
+            sheet:'<b>1-varaq.</b> Oʻng tugma: varaq qoʻshish, nusxalash, oʻchirish yoki xossalarini oʻzgartirish.',
+            format:'<b>Varaq formati.</b> Ramka va asosiy yozuv. Oʻng tugma → «Редактировать основную надпись».',
+            v1:'<b>1-chizma koʻrinishi.</b> Asosiy koʻrinish, proyeksion koʻrinishlar uchun ota koʻrinish.',
+            v2:'<b>2-chizma koʻrinishi.</b> Chapdan proyeksion koʻrinish. Uni yashirish, qulflash yoki oʻchirish mumkin.',
+            v3:'<b>3-chizma koʻrinishi.</b> Ustdan proyeksion koʻrinish. Asosiy koʻrinishga bogʻlangan.'
+        }
+    });
+
+    (function () {
+        const sheet = document.getElementById('s11-sheet'), info = document.getElementById('s11-info');
+        const items = document.querySelectorAll('#s11 .tree button');
+        let current = null;
+
+        function show(b) {
+            current = b;
+            const ids = b ? b.dataset.g.split(' ') : [];
+            items.forEach(x => x.classList.toggle('on', x === b));
+            sheet.classList.toggle('dimmed', !!b);
+            sheet.querySelectorAll('g').forEach(g => g.classList.toggle('lit', ids.includes(g.dataset.id)));
+            info.innerHTML = I18N.t('s11', b ? b.dataset.k : 'start');
+        }
+
+        items.forEach(b => {
+            b.onmouseenter = b.onfocus = () => show(b);
+            b.onclick = () => { show(b); b.blur(); };
+        });
+        document.addEventListener('slidechange', e => { if (e.detail.n === 11) show(null); });
+        document.addEventListener('langchange', () => show(current));
+        show(null);
+    })();
+</script>

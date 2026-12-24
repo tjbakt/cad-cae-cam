@@ -1,0 +1,109 @@
+<!-- ===== Тема 8. Слайд 15. Проекционный вид и изометрия (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s15 .path{font-size:18px;margin:0 0 12px}
+    #s15 .cols{display:grid;grid-template-columns:540px 1fr;gap:22px}
+    #s15 svg{width:100%;height:370px;background:#fff;border:2px solid var(--ink);fill:none;stroke:var(--ink);stroke-width:2}
+    #s15 svg text{stroke:none;fill:var(--mute);font-size:15px}
+    #s15 .new{transition:transform .5s,opacity .3s}
+    #s15 .new.bad{stroke:#c0492b;stroke-width:3}
+    #s15 .dirs,#s15 .fix{display:flex;gap:8px;margin-bottom:10px}
+    #s15 .dirs button,#s15 .fix button{flex:1;font:inherit;font-size:16px;line-height:1.25;padding:8px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:6px;cursor:pointer}
+    #s15 button.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+    #s15 h3{margin:14px 0 8px;font-size:19px;color:var(--blue-d)}
+    #s15 .info{font-size:17px;margin:0;min-height:96px;border-left:6px solid var(--amber)}
+</style>
+
+<p class="path" data-t="path"></p>
+
+<div class="cols">
+    <svg viewBox="0 0 540 370" aria-hidden="true">
+        <path d="M360 290H530V360H360ZM360 325H530M430 290V360"/>
+        <text x="445" y="348" data-t="stamp"></text>
+        <!-- главный вид -->
+        <path d="M108 122A45 45 0 1 1 132 122V145H123V124M108 122V145H117V124"/>
+        <circle cx="120" cy="80" r="35"/>
+        <g class="new" id="s15-new">
+            <g id="s15-right"><path d="M-18 -50H18V65H-18ZM-18 45H18"/></g>
+            <g id="s15-down"><path d="M-48 -18H48V18H-48ZM-12 -18V18M12 -18V18"/></g>
+            <g id="s15-iso">
+                <ellipse cx="-8" cy="-8" rx="42" ry="55" transform="rotate(35)"/>
+                <ellipse cx="-8" cy="-8" rx="32" ry="44" transform="rotate(35)"/>
+                <ellipse cx="16" cy="6" rx="42" ry="55" transform="rotate(35)"/>
+            </g>
+        </g>
+    </svg>
+
+    <div>
+        <div class="dirs">
+            <button data-d="right" data-t="right"></button>
+            <button data-d="down" data-t="down"></button>
+            <button data-d="iso" data-t="iso"></button>
+        </div>
+        <h3 data-t="question"></h3>
+        <div class="fix">
+            <button data-f="drag" data-t="drag"></button>
+            <button data-f="scale" data-t="scale"></button>
+            <button data-f="delete" data-t="del"></button>
+        </div>
+        <p class="c info" id="s15-info"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s15', {
+        ru: {
+            path:'Панель «Чертеж» → <b>Проекционный вид</b> → щёлкнуть главный вид → отвести курсор → щёлкнуть → <b>OK</b>',
+            stamp:'Основная надпись', right:'Курсор вправо', down:'Курсор вниз', iso:'Вправо и вниз',
+            question:'Изометрия наползла на основную надпись. Как исправить?',
+            drag:'Перетащить вид', scale:'Уменьшить масштаб', del:'Удалить вид',
+            start:'Выберите, куда отвести курсор от главного вида.',
+            r:'<b>Вправо:</b> вид слева в проекционной связи с главным.',
+            d:'<b>Вниз:</b> вид сверху в проекционной связи с главным.',
+            bad:'<b>По диагонали:</b> изометрия. ⚠ Вид перекрыл основную надпись. Сначала щелчком зафиксируйте его, затем исправьте.',
+            fdrag:'<b>Лучшее решение.</b> Перетащите вид на свободное поле (при необходимости с Ctrl). Масштаб и связь с моделью сохраняются.',
+            fscale:'<b>Тоже возможно.</b> Задайте виду свой масштаб и укажите его у вида. Мелкие элементы станут хуже читаться.',
+            fdelete:'<b>Не нужно.</b> Вид можно переместить, строить его заново незачем.'
+        },
+        uz: {
+            path:'«Чертеж» paneli → <b>Проекционный вид</b> → asosiy koʻrinishni bosish → kursorni surish → bosish → <b>OK</b>',
+            stamp:'Asosiy yozuv', right:'Kursor oʻngga', down:'Kursor pastga', iso:'Oʻngga va pastga',
+            question:'Izometriya asosiy yozuv ustiga chiqib ketdi. Qanday tuzatiladi?',
+            drag:'Koʻrinishni koʻchirish', scale:'Masshtabni kichraytirish', del:'Koʻrinishni oʻchirish',
+            start:'Kursorni asosiy koʻrinishdan qaysi tomonga surishni tanlang.',
+            r:'<b>Oʻngga:</b> asosiy koʻrinish bilan proyeksion bogʻlangan chapdan koʻrinish.',
+            d:'<b>Pastga:</b> asosiy koʻrinish bilan proyeksion bogʻlangan ustdan koʻrinish.',
+            bad:'<b>Diagonal boʻyicha:</b> izometriya. ⚠ Koʻrinish asosiy yozuvni toʻsib qoʻydi. Avval bosib mahkamlang, soʻng tuzating.',
+            fdrag:'<b>Eng yaxshi yechim.</b> Koʻrinishni boʻsh joyga torting (kerak boʻlsa Ctrl bilan). Masshtab va model bilan aloqa saqlanadi.',
+            fscale:'<b>Bu ham mumkin.</b> Koʻrinishga oʻz masshtabini bering va uni koʻrinish yonida koʻrsating. Mayda elementlar yomonroq oʻqiladi.',
+            fdelete:'<b>Shart emas.</b> Koʻrinishni koʻchirish mumkin, qaytadan qurishga hojat yoʻq.'
+        }
+    });
+
+    (function () {
+        const g = document.getElementById('s15-new');
+        const dirs = document.querySelectorAll('#s15 [data-d]'), fixes = document.querySelectorAll('#s15 [data-f]');
+        const pos = { right:[300,80], down:[120,250], iso:[430,290] };
+        let dir = '', fix = '';
+
+        function draw() {
+            let [x, y] = pos[dir] || [0, 0], k = 1;
+            if (fix === 'drag') [x, y] = [390, 120];
+            if (fix === 'scale') [x, y, k] = [430, 225, 0.6];
+            g.style.transform = `translate(${x}px,${y}px) scale(${k})`;
+            g.style.opacity = dir && fix !== 'delete' ? 1 : 0;
+            g.classList.toggle('bad', dir === 'iso' && !fix);
+            ['right', 'down', 'iso'].forEach(d => document.getElementById('s15-' + d).style.display = d === dir ? '' : 'none');
+            dirs.forEach(b => b.classList.toggle('on', b.dataset.d === dir));
+            fixes.forEach(b => { b.classList.toggle('on', b.dataset.f === fix); b.disabled = dir !== 'iso'; });
+            const key = fix ? 'f' + fix : dir === 'right' ? 'r' : dir === 'down' ? 'd' : dir ? 'bad' : 'start';
+            document.getElementById('s15-info').innerHTML = I18N.t('s15', key);
+        }
+
+        dirs.forEach(b => b.onclick = () => { b.blur(); dir = b.dataset.d; fix = ''; draw(); });
+        fixes.forEach(b => b.onclick = () => { b.blur(); fix = b.dataset.f; draw(); });
+        document.addEventListener('slidechange', e => { if (e.detail.n === 15) { dir = fix = ''; draw(); } });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

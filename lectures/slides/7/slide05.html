@@ -1,0 +1,85 @@
+<!-- ===== Тема 8. Слайд 5. Шаблоны и форматки ЕСКД (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php -->
+<style>
+    #s5 .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+    #s5 .card{display:grid;font:inherit;color:var(--ink);text-align:left;background:none;border:0;padding:0;cursor:pointer;perspective:1000px}
+    #s5 .inner{display:grid;transform-style:preserve-3d;transition:transform .5s}
+    #s5 .card.flip .inner{transform:rotateY(180deg)}
+    #s5 .face{grid-area:1/1;backface-visibility:hidden;background:#fff;border:2px solid var(--line);border-top:8px solid var(--blue);
+        border-radius:8px;padding:16px 20px;min-height:240px;font-size:18px;line-height:1.45}
+    #s5 .back{transform:rotateY(180deg);border-top-color:var(--amber)}
+    #s5 .face b.term{display:block;font-size:25px;color:var(--blue-d);margin-bottom:10px}
+    #s5 .face code{font-size:17px}
+    #s5 .hint{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
+    #s5 .formats{display:flex;align-items:flex-end;gap:14px}
+    #s5 .formats button{font:inherit;font-size:19px;font-weight:700;color:var(--blue-d);background:#fff;border:2px solid var(--blue);cursor:pointer}
+    #s5 .formats button.on{background:var(--blue);color:#fff}
+    #s5 .info{flex:1;align-self:stretch;margin:0 0 0 10px;display:flex;flex-direction:column;justify-content:center}
+    #s5 .info b{font-size:24px}
+</style>
+
+<div class="cards">
+    <button class="card">
+    <span class="inner">
+      <span class="face"><b class="term" data-t="t1"></b><span data-t="f1"></span><span class="hint" data-t="hint"></span></span>
+      <span class="face back"><b class="term" data-t="t1"></b><span data-t="b1"></span></span>
+    </span>
+    </button>
+    <button class="card">
+    <span class="inner">
+      <span class="face"><b class="term" data-t="t2"></b><span data-t="f2"></span><span class="hint" data-t="hint"></span></span>
+      <span class="face back"><b class="term" data-t="t2"></b><span data-t="b2"></span></span>
+    </span>
+    </button>
+</div>
+
+<!-- размеры кнопок пропорциональны сторонам листа -->
+<div class="formats">
+    <button data-f="A0" data-size="841 × 1189" style="width:105px;height:148px">A0</button>
+    <button data-f="A1" data-size="594 × 841" style="width:84px;height:119px">A1</button>
+    <button data-f="A2" data-size="420 × 594" style="width:68px;height:96px">A2</button>
+    <button data-f="A3" data-size="297 × 420" style="width:106px;height:75px" class="on">A3</button>
+    <button data-f="A4" data-size="210 × 297" style="width:48px;height:68px">A4</button>
+    <p class="c info"><b id="s5-size"></b><span data-t="gost"></span></p>
+</div>
+
+<script>
+    I18N.add('s5', {
+        ru: {
+            hint:'Нажмите, чтобы перевернуть',
+            t1:'Шаблон документа',
+            f1:'Файл с заранее сохранёнными настройками нового документа. Отвечает на вопрос: <b>«По каким правилам оформлять?»</b>',
+            b1:'<code>Деталь_ESKD</code> (*.prtdot)<br><code>Сборка_ESKD</code> (*.asmdot)<br><code>Чертеж_ESKD</code> (*.drwdot)<br><br>Хранит настройки шрифтов, размеров, стрелок, выносных линий и примечаний.',
+            t2:'Формат листа / основная надпись',
+            f2:'Оформление самого листа чертежа. Отвечает на вопрос: <b>«На каком листе чертить?»</b>',
+            b2:'Файлы <code>*.slddrt</code> из папки <code>Format</code>, например <code>ESKD_a3_1</code>.<br><br>Задаёт размер листа, рамку и штамп. Свою или исправленную форматку можно сохранить и использовать повторно.',
+            gost:' мм — форматы по ГОСТ 2.301-68'
+        },
+        uz: {
+            hint:'Aylantirish uchun bosing',
+            t1:'Hujjat shabloni',
+            f1:'Yangi hujjat sozlamalari oldindan saqlangan fayl. <b>«Qaysi qoidalar asosida rasmiylashtiriladi?»</b> degan savolga javob beradi.',
+            b1:'<code>Деталь_ESKD</code> (*.prtdot)<br><code>Сборка_ESKD</code> (*.asmdot)<br><code>Чертеж_ESKD</code> (*.drwdot)<br><br>Shrift, oʻlcham, strelka, chiqarish chiziqlari va izoh sozlamalarini saqlaydi.',
+            t2:'Varaq formati / asosiy yozuv',
+            f2:'Chizma varagʻining oʻzini rasmiylashtirish. <b>«Qanday varaqda chiziladi?»</b> degan savolga javob beradi.',
+            b2:'<code>Format</code> papkasidagi <code>*.slddrt</code> fayllari, masalan <code>ESKD_a3_1</code>.<br><br>Varaq oʻlchami, ramka va shtampni belgilaydi. Oʻzingiz yaratgan yoki tuzatgan formatni saqlab, qayta ishlatish mumkin.',
+            gost:' mm — GOST 2.301-68 boʻyicha formatlar'
+        }
+    });
+
+    (function () {
+        const cards = document.querySelectorAll('#s5 .card');
+        const formats = document.querySelectorAll('#s5 .formats button');
+        const size = document.getElementById('s5-size');
+
+        const pick = b => {
+            formats.forEach(x => x.classList.toggle('on', x === b));
+            size.textContent = b.dataset.f + ': ' + b.dataset.size;
+        };
+
+        cards.forEach(c => c.onclick = () => { c.blur(); c.classList.toggle('flip'); });
+        formats.forEach(b => b.onclick = () => { b.blur(); pick(b); });
+        document.addEventListener('slidechange', e => { if (e.detail.n === 5) cards.forEach(c => c.classList.remove('flip')); });
+        pick(document.querySelector('#s5 .formats .on'));
+    })();
+</script>

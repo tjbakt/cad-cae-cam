@@ -1,0 +1,83 @@
+<!-- ===== Тема 8. Слайд 2. Проблемный кейс (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php -->
+<style>
+    #s2 .case{border-left:6px solid var(--amber);margin:0 0 16px}
+    #s2 .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0 0 20px;padding:0;list-style:none}
+    #s2 .chain li{position:relative;background:#fff;border:2px solid var(--line);border-radius:6px;padding:10px 12px;font-size:17px;line-height:1.35}
+    #s2 .chain li+li::before{content:"→";position:absolute;left:-23px;top:50%;transform:translateY(-50%);color:var(--blue);font-size:20px}
+    #s2 .chain li:last-child{border-color:#c0492b;background:#fbe3d6}
+    #s2 h3{font-size:21px;margin:0 0 10px;color:var(--blue-d)}
+    #s2 .opt{position:relative;display:flex;justify-content:space-between;width:100%;margin-bottom:8px;padding:10px 16px;
+        font:inherit;font-size:18px;color:var(--ink);text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;cursor:pointer;overflow:hidden}
+    #s2 .opt i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(29,78,137,.14);transition:width .3s}
+    #s2 .opt span,#s2 .opt b{position:relative}
+    #s2 .opt.right{border:2px solid var(--green)}
+    #s2 .row{display:flex;gap:10px;margin:4px 0 12px}
+    #s2 .row .btn{font-size:16px;padding:9px 20px}
+    #s2 .answer{font-size:18px;margin:0;background:#d5f0e4}
+    #s2 .answer[hidden]{display:none}
+</style>
+
+<p class="c case" data-t="case"></p>
+
+<ol class="chain">
+    <li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li>
+</ol>
+
+<h3 data-t="q"></h3>
+<button class="opt"><i></i><span data-t="a1"></span><b>0</b></button>
+<button class="opt right-answer"><i></i><span data-t="a2"></span><b>0</b></button>
+<button class="opt"><i></i><span data-t="a3"></span><b>0</b></button>
+
+<div class="row">
+    <button class="btn" id="s2-show" data-t="show"></button>
+    <button class="btn" id="s2-reset" data-t="reset"></button>
+</div>
+<p class="c answer" id="s2-answer" data-t="answer" hidden></p>
+
+<script>
+    I18N.add('s2', {
+        ru: {
+            case:'<b>Учебная ситуация.</b> Конструктор изменил диаметр отверстия хомута с 4 на 5 мм в 3D-модели. Чертёж был начерчен отдельно, и исправить его забыли. Технолог разрабатывает техпроцесс по чертежу.',
+            c1:'Модель: отверстие Ø5', c2:'Чертёж: остался Ø4', c3:'Техпроцесс: выбрано сверло Ø4', c4:'Брак: крепёж не входит в отверстие',
+            q:'Где вероятнее такая ошибка? Проголосуйте',
+            a1:'А. Чертёж перерисовывают вручную после каждого изменения',
+            a2:'Б. Чертёж ассоциативно связан с 3D-моделью',
+            a3:'В. Вероятность одинакова',
+            show:'Показать разбор', reset:'Сбросить голоса',
+            answer:'<b>Вариант А.</b> При ручной перерисовке размер переносит человек и может его пропустить. Ассоциативный чертёж обновляется вслед за моделью. Но ошибку в самой модели он тоже повторит, поэтому проверка чертежа нужна.'
+        },
+        uz: {
+            case:'<b>Oʻquv vaziyati.</b> Konstruktor 3D-modelda xomut teshigi diametrini 4 mm dan 5 mm ga oʻzgartirdi. Chizma alohida chizilgan edi va uni tuzatish unutildi. Texnolog texnologik jarayonni chizma boʻyicha ishlab chiqadi.',
+            c1:'Model: teshik Ø5', c2:'Chizma: Ø4 qolgan', c3:'Texjarayon: Ø4 parma tanlandi', c4:'Brak: mahkamlash detali teshikka kirmaydi',
+            q:'Bunday xato qaysi holatda ehtimolliroq? Ovoz bering',
+            a1:'A. Har bir oʻzgarishdan keyin chizma qoʻlda qayta chiziladi',
+            a2:'B. Chizma 3D-model bilan assotsiativ bogʻlangan',
+            a3:'C. Ehtimollik bir xil',
+            show:'Tahlilni koʻrsatish', reset:'Ovozlarni tozalash',
+            answer:'<b>A variant.</b> Qoʻlda qayta chizishda oʻlchamni inson koʻchiradi va uni eʼtibordan chetda qoldirishi mumkin. Assotsiativ chizma model ortidan yangilanadi. Ammo u modeldagi xatoni ham takrorlaydi, shuning uchun chizmani tekshirish zarur.'
+        }
+    });
+
+    (function () {
+        const opts = [...document.querySelectorAll('#s2 .opt')];
+        const answer = document.getElementById('s2-answer');
+        let votes = [0, 0, 0];
+
+        const draw = () => {
+            const total = votes.reduce((a, b) => a + b, 0) || 1;
+            opts.forEach((o, i) => {
+                o.querySelector('b').textContent = votes[i];
+                o.querySelector('i').style.width = (votes[i] / total * 100) + '%';
+            });
+        };
+        const reveal = on => {
+            answer.hidden = !on;
+            opts[1].classList.toggle('right', on);
+        };
+
+        opts.forEach((o, i) => o.onclick = () => { votes[i]++; draw(); });
+        document.getElementById('s2-show').onclick = () => reveal(true);
+        document.getElementById('s2-reset').onclick = () => { votes = [0, 0, 0]; draw(); reveal(false); };
+    })();
+</script>

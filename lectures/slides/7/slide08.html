@@ -1,0 +1,87 @@
+<!-- ===== Тема 8. Слайд 8. Построение видов: два пути (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s8 .task{font-size:19px;margin:0 0 12px}
+    #s8 .choice{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    #s8 .choice button{font:inherit;font-size:18px;color:var(--ink);text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 18px;cursor:pointer}
+    #s8 .choice button b{display:block;font-size:22px;color:var(--blue-d)}
+    #s8 .choice button.on{border-color:var(--blue);background:#e4eef8}
+    #s8 .cols{display:grid;grid-template-columns:1fr 520px;gap:24px}
+    #s8 ol{margin:0;padding-left:24px;font-size:19px;line-height:1.6}
+    #s8 .plus{font-size:17px;margin:14px 0 0;border-left:6px solid var(--amber)}
+    #s8 svg{width:100%;height:340px;background:#fff;border:2px solid var(--ink);fill:none;stroke:var(--ink);stroke-width:2}
+    #s8 svg g{transition:opacity .4s}
+    #s8 svg text{stroke:none;fill:var(--mute);font-size:15px}
+    #s8 svg.one .extra{opacity:0}
+</style>
+
+<p class="task" data-t="task"></p>
+
+<div class="choice">
+    <button data-m="three" class="on"><b>3 стандартных вида</b><span data-t="s1"></span></button>
+    <button data-m="one"><b>Вид модели</b><span data-t="s2"></span></button>
+</div>
+
+<div class="cols">
+    <div>
+        <ol id="s8-steps"></ol>
+        <p class="c plus" id="s8-plus"></p>
+    </div>
+
+    <svg id="s8-sheet" viewBox="0 0 520 340" aria-hidden="true">
+        <g>
+            <path d="M132 133A55 55 0 1 1 158 133V160H145V135M132 133V160H145"/>
+            <circle cx="145" cy="85" r="43"/>
+            <text x="145" y="20" text-anchor="middle" data-t="v1"></text>
+        </g>
+        <g class="extra">
+            <path d="M350 30H390V160H350ZM350 138H390"/>
+            <circle cx="370" cy="149" r="5"/>
+            <text x="370" y="20" text-anchor="middle" data-t="v2"></text>
+        </g>
+        <g class="extra">
+            <path d="M90 220H200V260H90ZM132 220V260M158 220V260"/>
+            <text x="145" y="285" text-anchor="middle" data-t="v3"></text>
+        </g>
+    </svg>
+</div>
+
+<script>
+    I18N.add('s8', {
+        ru: {
+            task:'Деталь <b>«Хомут»</b> (<code>Хомут.sldprt</code>). Выберите, что нужно получить:',
+            s1:'Быстро получить 3 ортогональных вида', s2:'Добавить один конкретный вид модели',
+            v1:'Главный вид', v2:'Вид слева', v3:'Вид сверху',
+            three:'<li>Панель «Чертеж» → <b>3 стандартных вида</b></li><li>В Менеджере свойств нажать <b>Обзор</b></li><li>Открыть <b>Хомут.sldprt</b></li><li>Проверить расположение видов на листе</li>',
+            one:'<li>Панель «Чертеж» → <b>Вид модели</b></li><li>Выбрать деталь <b>Хомут.sldprt</b></li><li>Указать ориентацию: ортогональную или именованную</li><li>Щёлкнуть на листе, где разместить вид</li>',
+            p_three:'Подходит для типовой детали. В примере из PDF виды сначала расположились неверно, и их пришлось переместить.',
+            p_one:'Даёт свободу выбора главного вида. Остальные виды добавляются от него по мере необходимости.'
+        },
+        uz: {
+            task:'<b>«Xomut»</b> detali (<code>Хомут.sldprt</code>). Nima olish kerakligini tanlang:',
+            s1:'Tezda 3 ta ortogonal koʻrinish olish', s2:'Modelning bitta aniq koʻrinishini qoʻshish',
+            v1:'Asosiy koʻrinish', v2:'Chapdan koʻrinish', v3:'Ustdan koʻrinish',
+            three:'<li>«Чертеж» paneli → <b>3 стандартных вида</b></li><li>Xususiyatlar menejerida <b>Обзор</b> tugmasini bosish</li><li><b>Хомут.sldprt</b> faylini ochish</li><li>Koʻrinishlarning varaqdagi joylashuvini tekshirish</li>',
+            one:'<li>«Чертеж» paneli → <b>Вид модели</b></li><li><b>Хомут.sldprt</b> detalini tanlash</li><li>Yoʻnalishni koʻrsatish: ortogonal yoki nomlangan</li><li>Koʻrinish joylashadigan joyni varaqda bosish</li>',
+            p_three:'Oddiy detallar uchun mos. PDFdagi misolda koʻrinishlar avval notoʻgʻri joylashgan va ularni koʻchirishga toʻgʻri kelgan.',
+            p_one:'Asosiy koʻrinishni erkin tanlash imkonini beradi. Qolgan koʻrinishlar zaruratga qarab undan qoʻshiladi.'
+        }
+    });
+
+    (function () {
+        const buttons = document.querySelectorAll('#s8 .choice button');
+        const sheet = document.getElementById('s8-sheet');
+        let mode = 'three';
+
+        function draw() {
+            document.getElementById('s8-steps').innerHTML = I18N.t('s8', mode);
+            document.getElementById('s8-plus').innerHTML = I18N.t('s8', 'p_' + mode);
+            buttons.forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+            sheet.classList.toggle('one', mode === 'one');
+        }
+
+        buttons.forEach(b => b.onclick = () => { b.blur(); mode = b.dataset.m; draw(); });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

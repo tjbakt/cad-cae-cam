@@ -1,0 +1,108 @@
+<!-- ===== Тема 8. Слайд 10. Масштаб вида (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s10 .path{font-size:18px;margin:0 0 12px}
+    #s10 .cols{display:grid;grid-template-columns:520px 1fr;gap:24px}
+    #s10 svg{width:100%;height:340px;background:#fff;border:2px solid var(--ink);fill:none;stroke:var(--ink);stroke-width:2}
+    #s10 svg *{vector-effect:non-scaling-stroke}
+    #s10 svg g{transition:transform .5s}
+    #s10 svg text{stroke:none;fill:var(--blue-d);font-size:16px;font-weight:700}
+    #s10 .scales{display:flex;gap:8px;margin-bottom:8px}
+    #s10 .scales button{flex:1;font:inherit;font-size:19px;padding:7px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:6px;cursor:pointer}
+    #s10 .scales button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+    #s10 label{display:flex;gap:10px;align-items:center;font-size:17px;margin:6px 0;cursor:pointer}
+    #s10 label input{width:19px;height:19px}
+    #s10 h3{margin:12px 0 4px;font-size:19px;color:var(--blue-d)}
+    #s10 .q button{font-size:16px;padding:6px 12px;margin:4px 0}
+    #s10 .why{font-size:16px;line-height:1.35;margin:4px 0 0}
+</style>
+
+<p class="path" data-t="path"></p>
+
+<div class="cols">
+    <svg viewBox="0 0 520 340" aria-hidden="true">
+        <g id="s10-main">
+            <path d="M-7 25A26 26 0 1 1 7 25V36H2V21M-7 25V36H-2V21"/>
+            <circle r="20"/>
+        </g>
+        <g id="s10-side"><path d="M-10 -26H10V36H-10ZM-10 25H10"/><circle cy="30" r="3"/></g>
+        <g id="s10-top"><path d="M-26 -10H26V10H-26ZM-7 -10V10M7 -10V10"/></g>
+        <text id="s10-t1" x="150" y="200" text-anchor="middle"></text>
+        <text id="s10-t2" x="390" y="200" text-anchor="middle"></text>
+        <text id="s10-t3" x="150" y="325" text-anchor="middle"></text>
+    </svg>
+
+    <div>
+        <div class="scales">
+            <button data-k="0.5">1:2</button>
+            <button data-k="1" class="on">1:1</button>
+            <button data-k="2">2:1</button>
+        </div>
+        <label><input type="checkbox" id="s10-own2"><span data-t="own2"></span></label>
+        <label><input type="checkbox" id="s10-own3"><span data-t="own3"></span></label>
+
+        <h3 data-t="question"></h3>
+        <div class="q">
+            <button data-ok="0" data-w="w1" data-t="o1"></button>
+            <button data-ok="1" data-w="w2" data-t="o2"></button>
+            <button data-ok="0" data-w="w3" data-t="o3"></button>
+        </div>
+        <p class="why" id="s10-why"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s10', {
+        ru: {
+            path:'Выбрать вид → <b>Масштаб → Использовать масштаб пользователя</b> → например, 2:1 → <b>OK</b>',
+            main:'Главный', side:'Слева', top:'Сверху',
+            own2:'Виду слева задать свой масштаб 1:1', own3:'Виду сверху задать свой масштаб 1:1',
+            question:'Изменится ли масштаб проекционного вида вслед за родительским?',
+            o1:'Да, всегда', o2:'Да, если у него не задан свой масштаб', o3:'Нет, никогда',
+            w1:'Не всегда: вид со своим масштабом не меняется. Проверьте флажками.',
+            w2:'<b>Верно.</b> Зависимый вид наследует масштаб, пока ему не задали собственный. По ГОСТ 2.302-68 отличающийся масштаб указывают у вида.',
+            w3:'По умолчанию проекционные виды повторяют масштаб главного.'
+        },
+        uz: {
+            path:'Koʻrinishni tanlash → <b>Масштаб → Использовать масштаб пользователя</b> → masalan, 2:1 → <b>OK</b>',
+            main:'Asosiy', side:'Chapdan', top:'Ustdan',
+            own2:'Chapdan koʻrinishga oʻz masshtabi 1:1 berilsin', own3:'Ustdan koʻrinishga oʻz masshtabi 1:1 berilsin',
+            question:'Proyeksion koʻrinish masshtabi asosiy koʻrinish ortidan oʻzgaradimi?',
+            o1:'Ha, har doim', o2:'Ha, agar unga oʻz masshtabi berilmagan boʻlsa', o3:'Yoʻq, hech qachon',
+            w1:'Har doim emas: oʻz masshtabiga ega koʻrinish oʻzgarmaydi. Belgilash katakchalari bilan tekshiring.',
+            w2:'<b>Toʻgʻri.</b> Bogʻliq koʻrinish oʻz masshtabi berilmaguncha asosiy masshtabni oladi. GOST 2.302-68 boʻyicha farqli masshtab koʻrinish yonida koʻrsatiladi.',
+            w3:'Birlamchi holatda proyeksion koʻrinishlar asosiy koʻrinish masshtabini takrorlaydi.'
+        }
+    });
+
+    (function () {
+        const $ = id => document.getElementById('s10-' + id);
+        const buttons = document.querySelectorAll('#s10 .scales button');
+        let k = 1, ans = '';
+
+        const name = v => v === 2 ? '2:1' : v === 1 ? '1:1' : '1:2';
+        const place = (id, x, y, v) => $(id).style.transform = `translate(${x}px,${y}px) scale(${v * 1.7})`;
+
+        function draw() {
+            const k2 = $('own2').checked ? 1 : k, k3 = $('own3').checked ? 1 : k;
+            place('main', 150, 90, k);
+            place('side', 390, 90, k2);
+            place('top', 150, 260, k3);
+            $('t1').textContent = I18N.t('s10', 'main') + ' ' + name(k);
+            $('t2').textContent = I18N.t('s10', 'side') + ' ' + name(k2);
+            $('t3').textContent = I18N.t('s10', 'top') + ' ' + name(k3);
+            $('why').innerHTML = ans ? I18N.t('s10', ans) : '';
+        }
+
+        buttons.forEach(b => b.onclick = () => {
+            b.blur(); k = +b.dataset.k;
+            buttons.forEach(x => x.classList.toggle('on', x === b));
+            draw();
+        });
+        ['own2', 'own3'].forEach(id => $(id).onchange = e => { e.target.blur(); draw(); });
+        document.querySelectorAll('#s10 .q button').forEach(b =>
+            b.addEventListener('click', () => { b.blur(); ans = b.dataset.w; draw(); }));
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

@@ -1,0 +1,113 @@
+<!-- ===== Тема 8. Слайд 13. Удаление видов и зависимости (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s13 .lead{font-size:19px;margin:0 0 14px}
+    #s13 .cols{display:grid;grid-template-columns:1fr 420px;gap:24px}
+    #s13 .views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #s13 .v{font:inherit;font-size:18px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:18px 12px;min-height:88px;cursor:pointer}
+    #s13 .v small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+    #s13 .v.mark{border-color:#c0492b;background:#fbe3d6}
+    #s13 .v.gone{visibility:hidden}
+    #s13 .dlg{background:#eef0ea;border:2px solid var(--blue);border-radius:8px;overflow:hidden;align-self:start}
+    #s13 .dlg[hidden]{display:none}
+    #s13 .cap{background:var(--blue);color:#fff;padding:8px 14px;font-size:16px;font-weight:600}
+    #s13 .in{padding:12px 16px;font-size:17px}
+    #s13 .in ul{background:#fff;border:1px solid var(--line);min-height:96px;margin:6px 0 12px;padding:8px 12px;list-style:none;line-height:1.7}
+    #s13 .btns{display:flex;justify-content:flex-end;gap:10px}
+    #s13 .btns button,#s13 .restore{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--blue);border-radius:4px;padding:6px 26px;cursor:pointer}
+    #s13 .restore{margin-top:12px}
+    #s13 .info{font-size:18px;margin:14px 0 0;min-height:80px;border-left:6px solid var(--amber)}
+</style>
+
+<p class="lead" data-t="lead"></p>
+
+<div class="cols">
+    <div>
+        <div class="views">
+            <button class="v" data-k="main"><span data-t="main"></span><small data-t="parent"></small></button>
+            <button class="v" data-k="proj"><span data-t="proj"></span><small data-t="nodep"></small></button>
+            <button class="v" data-k="sec"><span data-t="sec"></span><small data-t="child"></small></button>
+            <button class="v" data-k="det"><span data-t="det"></span><small data-t="child"></small></button>
+        </div>
+        <button class="restore" id="s13-restore" data-t="restore"></button>
+    </div>
+
+    <div>
+        <div class="dlg" id="s13-dlg" hidden>
+            <div class="cap">Подтвердить удаление</div>
+            <div class="in">
+                Удалить следующие:
+                <ul id="s13-list"></ul>
+                <div class="btns">
+                    <button id="s13-yes">Да</button>
+                    <button id="s13-no">Нет</button>
+                </div>
+            </div>
+        </div>
+        <p class="c info" id="s13-info"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s13', {
+        ru: {
+            lead:'Удаление: правый щелчок по виду на листе или в дереве → <b>Удалить</b>. Выберите вид для удаления.',
+            main:'Главный вид', proj:'Проекционный вид', sec:'Разрез А–А', det:'Выносной вид Б',
+            parent:'родительский вид', nodep:'без зависимых элементов', child:'зависит от главного вида',
+            restore:'Восстановить виды',
+            start:'<b>Вопрос:</b> что покажет окно подтверждения, если у вида есть зависимые виды?',
+            ask:'Прочитайте список <b>до</b> нажатия «Да».',
+            many:'<b>Окно перечисляет всё, что будет удалено.</b> Разрез и выносной вид не существуют без родителя и удаляются вместе с ним.',
+            one:'Удалён только выбранный вид: зависимых элементов у него нет.',
+            no:'Удаление отменено, все виды на месте.'
+        },
+        uz: {
+            lead:'Oʻchirish: varaqda yoki daraxtda koʻrinishni oʻng tugma bilan bosing → <b>Удалить</b>. Oʻchiriladigan koʻrinishni tanlang.',
+            main:'Asosiy koʻrinish', proj:'Proyeksion koʻrinish', sec:'A–A qirqim', det:'B chiqarma koʻrinish',
+            parent:'ota koʻrinish', nodep:'bogʻliq elementlarsiz', child:'asosiy koʻrinishga bogʻliq',
+            restore:'Koʻrinishlarni tiklash',
+            start:'<b>Savol:</b> koʻrinishga bogʻliq koʻrinishlar boʻlsa, tasdiqlash oynasi nimani koʻrsatadi?',
+            ask:'«Да» tugmasini bosishdan <b>oldin</b> roʻyxatni oʻqing.',
+            many:'<b>Oyna oʻchiriladigan barcha narsani sanab beradi.</b> Qirqim va chiqarma koʻrinish ota koʻrinishsiz mavjud boʻlmaydi va u bilan birga oʻchiriladi.',
+            one:'Faqat tanlangan koʻrinish oʻchirildi: unga bogʻliq elementlar yoʻq.',
+            no:'Oʻchirish bekor qilindi, barcha koʻrinishlar joyida.'
+        }
+    });
+
+    (function () {
+        const $ = id => document.getElementById('s13-' + id);
+        const views = [...document.querySelectorAll('#s13 .v')];
+        const byKey = k => views.find(v => v.dataset.k === k);
+        let targets = [], state = 'start';
+
+        function draw() {
+            $('info').innerHTML = I18N.t('s13', state);
+            $('list').innerHTML = targets.map(k => '<li>◫ ' + I18N.t('s13', k) + '</li>').join('');
+            $('dlg').hidden = state !== 'ask';
+            views.forEach(v => v.classList.toggle('mark', state === 'ask' && targets.includes(v.dataset.k)));
+        }
+
+        views.forEach(v => v.onclick = () => {
+            v.blur();
+            const k = v.dataset.k;
+            // у главного вида удаляются и зависимые разрез и выносной вид
+            targets = (k === 'main' ? ['main', 'sec', 'det'] : [k]).filter(x => !byKey(x).classList.contains('gone'));
+            state = 'ask';
+            draw();
+        });
+        $('yes').onclick = e => {
+            e.target.blur();
+            targets.forEach(k => byKey(k).classList.add('gone'));
+            state = targets.length > 1 ? 'many' : 'one';
+            draw();
+        };
+        $('no').onclick = e => { e.target.blur(); state = 'no'; draw(); };
+        $('restore').onclick = e => {
+            e.target.blur();
+            views.forEach(v => v.classList.remove('gone'));
+            targets = []; state = 'start'; draw();
+        };
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

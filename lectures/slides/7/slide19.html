@@ -1,0 +1,100 @@
+<!-- ===== Тема 8. Слайд 19. Рефлексия «3–2–1» и вопросы (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php -->
+<style>
+    #s19 .top{display:grid;grid-template-columns:repeat(3,1fr) 230px;gap:14px;margin-bottom:16px}
+    #s19 .card{background:#fff;border:2px solid var(--line);border-top:8px solid var(--blue);border-radius:8px;padding:10px 14px;font-size:17px;line-height:1.35}
+    #s19 .card b{display:block;font-size:44px;line-height:1;color:var(--blue-d);margin-bottom:6px}
+    #s19 .timer{text-align:center;background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px}
+    #s19 .timer.end{border-color:#c0492b;background:#fbe3d6}
+    #s19 #s19-time{display:block;font-size:46px;font-weight:700;font-variant-numeric:tabular-nums}
+    #s19 .timer button{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--blue);border-radius:4px;padding:5px 12px;margin:2px;cursor:pointer}
+    #s19 .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+    #s19 h3{margin:0 0 8px;font-size:20px;color:var(--blue-d)}
+    #s19 details{background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 12px;margin-bottom:6px;font-size:16px;line-height:1.35}
+    #s19 summary{cursor:pointer;font-weight:600}
+    #s19 ul{margin:0 0 10px;padding-left:20px;font-size:17px;line-height:1.45}
+    #s19 .home{font-size:16px;line-height:1.4;margin:0;border-left:6px solid var(--amber)}
+</style>
+
+<div class="top">
+    <div class="card"><b>3</b><span data-t="r3"></span></div>
+    <div class="card"><b>2</b><span data-t="r2"></span></div>
+    <div class="card"><b>1</b><span data-t="r1"></span></div>
+    <div class="timer" id="s19-timer">
+        <span id="s19-time">3:00</span>
+        <button id="s19-start"></button>
+        <button id="s19-reset" data-t="reset"></button>
+    </div>
+</div>
+
+<div class="cols">
+    <div>
+        <h3 data-t="qh"></h3>
+        <details><summary data-t="q1"></summary><span data-t="a1"></span></details>
+        <details><summary data-t="q2"></summary><span data-t="a2"></span></details>
+        <details><summary data-t="q3"></summary><span data-t="a3"></span></details>
+        <details><summary data-t="q4"></summary><span data-t="a4"></span></details>
+    </div>
+    <div>
+        <h3 data-t="ch"></h3>
+        <ul>
+            <li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li>
+        </ul>
+        <p class="c home" data-t="home"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s19', {
+        ru: {
+            r3:'факта о чертежах SolidWorks, которые вы узнали', r2:'команды, которые вы хотите попробовать', r1:'вопрос, который остался',
+            start:'Старт', pause:'Пауза', reset:'Сброс',
+            qh:'Проверьте себя',
+            q1:'Что такое двусторонняя ассоциативность?', a1:'Изменения модели отражаются на чертеже, а изменения управляющих размеров чертежа — в модели.',
+            q2:'Чем шаблон отличается от форматки?', a2:'Шаблон хранит настройки документа, форматка задаёт лист, рамку и основную надпись.',
+            q3:'Как отцепить вспомогательный вид от родительского?', a3:'Удерживать Ctrl и перетащить вид.',
+            q4:'Как скопировать вид на другой лист через дерево?', a4:'Удерживая Ctrl, перетащить значок вида на значок листа.',
+            ch:'Ключевые выводы',
+            c1:'Чертёж связан с 3D-моделью и обновляется вместе с ней', c2:'Настройка по ЕСКД выполняется до начала работы', c3:'Автоматические виды и размеры нужно проверять',
+            home:'<b>К практической работе:</b> повторите настройку шаблонов и принесите модель «Хомут.sldprt». Нужно построить чертёж А3 с видами, размерами и заполненной основной надписью.'
+        },
+        uz: {
+            r3:'SolidWorks chizmalari haqida bilib olgan faktingiz', r2:'sinab koʻrmoqchi boʻlgan buyrugʻingiz', r1:'ochiq qolgan savolingiz',
+            start:'Boshlash', pause:'Pauza', reset:'Tozalash',
+            qh:'Oʻzingizni tekshiring',
+            q1:'Ikki tomonlama assotsiativlik nima?', a1:'Modeldagi oʻzgarishlar chizmada, chizmadagi boshqaruvchi oʻlcham oʻzgarishlari esa modelda aks etadi.',
+            q2:'Shablon formatdan nimasi bilan farq qiladi?', a2:'Shablon hujjat sozlamalarini saqlaydi, format varaq, ramka va asosiy yozuvni belgilaydi.',
+            q3:'Yordamchi koʻrinish ota koʻrinishdan qanday ajratiladi?', a3:'Ctrl tugmasini bosib, koʻrinish sudraladi.',
+            q4:'Koʻrinish daraxt orqali boshqa varaqqa qanday nusxalanadi?', a4:'Ctrl tugmasini bosib, koʻrinish belgisi varaq belgisiga sudraladi.',
+            ch:'Asosiy xulosalar',
+            c1:'Chizma 3D-model bilan bogʻlangan va u bilan birga yangilanadi', c2:'ESKD boʻyicha sozlash ish boshlashdan oldin bajariladi', c3:'Avtomatik koʻrinish va oʻlchamlarni tekshirish zarur',
+            home:'<b>Amaliy ishga:</b> shablonlarni sozlashni takrorlang va «Хомут.sldprt» modelini olib keling. Koʻrinishlar, oʻlchamlar va toʻldirilgan asosiy yozuvli A3 chizma qurish kerak.'
+        }
+    });
+
+    (function () {
+        const box = document.getElementById('s19-timer'), start = document.getElementById('s19-start');
+        let left = 180, id = null;
+
+        function draw() {
+            document.getElementById('s19-time').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+            start.textContent = I18N.t('s19', id ? 'pause' : 'start');
+            box.classList.toggle('end', left === 0);
+        }
+        const stop = () => { clearInterval(id); id = null; };
+
+        start.onclick = () => {
+            start.blur();
+            if (id) stop();
+            else if (left > 0) id = setInterval(() => { if (--left === 0) stop(); draw(); }, 1000);
+            draw();
+        };
+        document.getElementById('s19-reset').onclick = e => { e.target.blur(); stop(); left = 180; draw(); };
+        document.addEventListener('slidechange', e => {
+            if (e.detail.n !== 19) { stop(); draw(); return; }
+            document.querySelectorAll('#s19 details').forEach(d => d.open = false);
+        });
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

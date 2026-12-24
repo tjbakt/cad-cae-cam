@@ -1,0 +1,120 @@
+<!-- ===== Тема 8. Слайд 7. Новый чертёж и выбор формата (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия в окне SolidWorks не переводятся. -->
+<style>
+    #s7 .path{font-size:19px;margin:0 0 14px}
+    #s7 .cols{display:grid;grid-template-columns:500px 1fr;gap:24px}
+    #s7 .win{background:#eef0ea;border:2px solid var(--blue);border-radius:8px;overflow:hidden;align-self:start}
+    #s7 .cap{background:var(--blue);color:#fff;padding:8px 14px;font-size:16px;font-weight:600}
+    #s7 .in{padding:12px 16px;font-size:16px;line-height:1.9}
+    #s7 .list{background:#fff;border:1px solid var(--line);margin:4px 0 10px}
+    #s7 .list button{display:block;width:100%;text-align:left;font:16px monospace;color:var(--ink);background:none;border:0;padding:5px 10px;cursor:pointer}
+    #s7 .list button.on{background:var(--blue);color:#fff}
+    #s7 .msg{font-size:17px;margin:12px 0 0;min-height:52px}
+    #s7 h3{margin:0 0 8px;font-size:21px;color:var(--blue-d)}
+    #s7 svg{width:100%;height:120px;background:#fff;border:1px solid var(--line);border-radius:6px;fill:none;stroke:var(--ink);stroke-width:2.5}
+    #s7 .hid{stroke-width:1.5;stroke-dasharray:8 5}
+    #s7 .axis{stroke:var(--blue);stroke-width:1;stroke-dasharray:14 4 3 4}
+    #s7 .off .hid{display:none}
+    #s7 .sw{display:flex;gap:10px;align-items:center;font-size:17px;margin:8px 0;cursor:pointer}
+    #s7 .sw input{width:20px;height:20px}
+    #s7 .q button{font-size:17px;padding:7px 12px;margin:5px 0}
+    #s7 .why{font-size:17px;margin:6px 0 0;min-height:48px}
+</style>
+
+<p class="path" data-t="path"></p>
+
+<div class="cols">
+    <div>
+        <div class="win">
+            <div class="cap">Формат листа/Размер</div>
+            <div class="in">
+                ◉ Стандартный размер листа<br>
+                ☐ Отобразить только стандартные форматы
+                <div class="list">
+                    <button data-m="a2">ESKD_a2_1</button>
+                    <button data-m="a3">ESKD_a3_1</button>
+                    <button data-m="a3x">ESKD_a3_2</button>
+                </div>
+                ○ Пользовательский размер листа
+            </div>
+        </div>
+        <p class="msg" id="s7-msg"></p>
+    </div>
+
+    <div>
+        <h3 data-t="question"></h3>
+        <div id="s7-view">
+            <svg viewBox="0 0 400 120" aria-hidden="true">
+                <rect x="80" y="20" width="240" height="80"/>
+                <path class="hid" d="M80 48H150M80 72H150M250 48H320M250 72H320"/>
+                <path d="M150 20V100M250 20V100"/>
+                <path class="axis" d="M60 60H340"/>
+            </svg>
+        </div>
+        <label class="sw"><input type="checkbox" id="s7-sw" checked><span data-t="sw"></span></label>
+        <div class="q">
+            <button data-ok="0" data-w="w1" data-t="o1"></button>
+            <button data-ok="1" data-w="w2" data-t="o2"></button>
+            <button data-ok="0" data-w="w3" data-t="o3"></button>
+        </div>
+        <p class="why" id="s7-why"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s7', {
+        ru: {
+            path:'<b>Файл → Новый → Чертеж → OK</b>, затем выберите формат листа',
+            pick:'Выберите форматку для учебного чертежа.',
+            a2:'Это формат А2. Для небольшой детали «Хомут» он слишком велик.',
+            a3:'<b>Верно: ESKD_a3_1.</b> Откроется лист А3 с основной надписью.',
+            a3x:'Это тоже А3, но другой вариант форматки. В задании нужен ESKD_a3_1.',
+            question:'Зачем включать невидимые линии при построении видов?',
+            sw:'Невидимые линии отображаются',
+            o1:'Чтобы чертёж выглядел подробнее',
+            o2:'Чтобы видеть внутренние элементы и проверять связь видов',
+            o3:'Чтобы автоматически появились все размеры',
+            w1:'Лишние линии только затрудняют чтение чертежа.',
+            w2:'<b>Верно.</b> Видны отверстия и полости, легче сопоставить виды. Настройка: Чертежи → Тип отображения по умолчанию.',
+            w3:'Размеры добавляются отдельно: Вставка → Элементы модели.'
+        },
+        uz: {
+            path:'<b>Файл → Новый → Чертеж → OK</b>, soʻng varaq formatini tanlang',
+            pick:'Oʻquv chizmasi uchun formatni tanlang.',
+            a2:'Bu A2 format. Kichik «Xomut» detali uchun u juda katta.',
+            a3:'<b>Toʻgʻri: ESKD_a3_1.</b> Asosiy yozuvli A3 varaq ochiladi.',
+            a3x:'Bu ham A3, lekin formatning boshqa varianti. Topshiriqda ESKD_a3_1 kerak.',
+            question:'Koʻrinish qurishda koʻrinmas chiziqlar nima uchun yoqiladi?',
+            sw:'Koʻrinmas chiziqlar koʻrsatiladi',
+            o1:'Chizma batafsilroq koʻrinishi uchun',
+            o2:'Ichki elementlarni koʻrish va koʻrinishlar bogʻliqligini tekshirish uchun',
+            o3:'Barcha oʻlchamlar avtomatik paydo boʻlishi uchun',
+            w1:'Ortiqcha chiziqlar chizmani oʻqishni qiyinlashtiradi.',
+            w2:'<b>Toʻgʻri.</b> Teshik va boʻshliqlar koʻrinadi, koʻrinishlarni solishtirish osonlashadi. Sozlama: Чертежи → Тип отображения по умолчанию.',
+            w3:'Oʻlchamlar alohida qoʻshiladi: Вставка → Элементы модели.'
+        }
+    });
+
+    (function () {
+        const msg = document.getElementById('s7-msg'), why = document.getElementById('s7-why');
+        const sw = document.getElementById('s7-sw'), view = document.getElementById('s7-view');
+        const items = document.querySelectorAll('#s7 .list button');
+        const answers = document.querySelectorAll('#s7 .q button');
+        let fmt = 'pick', ans = '';
+
+        const draw = () => {
+            msg.innerHTML = I18N.t('s7', fmt);
+            why.innerHTML = ans ? I18N.t('s7', ans) : '';
+        };
+
+        items.forEach(b => b.onclick = () => {
+            b.blur(); fmt = b.dataset.m;
+            items.forEach(x => x.classList.toggle('on', x === b));
+            draw();
+        });
+        answers.forEach(b => b.addEventListener('click', () => { b.blur(); ans = b.dataset.w; draw(); }));
+        sw.onchange = () => { sw.blur(); view.classList.toggle('off', !sw.checked); };
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

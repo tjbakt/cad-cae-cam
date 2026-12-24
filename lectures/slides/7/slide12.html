@@ -1,0 +1,104 @@
+<!-- ===== Тема 8. Слайд 12. Основная надпись (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет slides.js из titles.php. Названия команд SolidWorks не переводятся. -->
+<style>
+    #s12 .steps{display:flex;gap:10px;margin-bottom:14px}
+    #s12 .steps button{flex:1;font:inherit;font-size:17px;line-height:1.3;color:var(--ink);text-align:left;background:#fff;border:2px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer}
+    #s12 .steps button.on{border-color:var(--blue);background:#e4eef8}
+    #s12 .cols{display:grid;grid-template-columns:600px 1fr;gap:22px}
+    #s12 .mode{font-size:17px;margin:0 0 8px;font-weight:600}
+    #s12 .stamp{display:grid;grid-template-columns:150px 1fr 100px;gap:2px;background:var(--ink);border:2px solid var(--ink)}
+    #s12 .stamp>*{background:var(--paper);font:inherit;font-size:16px;color:var(--ink);border:0;padding:10px;min-height:48px;text-align:left}
+    #s12 .stamp input{font-style:italic;font-size:19px;min-width:0}
+    #s12 .stamp.edit input{background:#fff7e3;outline:1px dashed var(--amber);outline-offset:-4px}
+    #s12 h3{margin:0 0 8px;font-size:21px;color:var(--blue-d)}
+    #s12 .q button{font-size:16px;padding:8px 12px}
+    #s12 .why{font-size:17px;line-height:1.4;margin:8px 0 0}
+</style>
+
+<div class="steps">
+    <button data-s="1"><b>1.</b> Формат листа1 → Редактировать основную надпись</button>
+    <button data-s="2"><b>2.</b> Примечания → Заметка → щелчок по полю</button>
+    <button data-s="3"><b>3.</b> Формат листа1 → Редактировать лист</button>
+</div>
+
+<div class="cols">
+    <div>
+        <p class="mode" id="s12-mode"></p>
+        <div class="stamp" id="s12-stamp">
+            <span data-t="f1"></span><input value="Хомут" readonly><span data-t="lit"></span>
+            <span data-t="f2"></span><input value="" readonly><span data-t="sheet"></span>
+            <span data-t="f3"></span><input value="" readonly><span>1 : 1</span>
+        </div>
+    </div>
+
+    <div>
+        <h3 data-t="question"></h3>
+        <div class="q">
+            <button data-ok="1" data-w="w1" data-t="o1"></button>
+            <button data-ok="0" data-w="w2" data-t="o2"></button>
+            <button data-ok="0" data-w="w3" data-t="o3"></button>
+        </div>
+        <p class="why" id="s12-why"></p>
+    </div>
+</div>
+
+<script>
+    I18N.add('s12', {
+        ru: {
+            f1:'Наименование', f2:'Обозначение', f3:'Материал', lit:'Лит.', sheet:'Лист 1',
+            m1:'🔒 Режим листа: поля основной надписи недоступны. Начните с шага 1.',
+            m2:'✏ Режим основной надписи: виды скрыты, поля можно заполнить.',
+            m3:'✓ Вы вернулись в режим листа. Виды снова отображаются.',
+            question:'Почему не выделяются поля штампа?',
+            o1:'Не включён режим редактирования основной надписи',
+            o2:'Не установлен масштаб вида',
+            o3:'Чертёж ещё не сохранён',
+            w1:'<b>Верно.</b> Откройте «Редактировать основную надпись». Если нет инструмента «Заметка», включите панель: Инструменты → Настройка → Примечания.',
+            w2:'Масштаб вида не влияет на доступ к основной надписи.',
+            w3:'Основную надпись можно редактировать и в несохранённом чертеже.'
+        },
+        uz: {
+            f1:'Nomi', f2:'Belgilanishi', f3:'Materiali', lit:'Lit.', sheet:'1-varaq',
+            m1:'🔒 Varaq rejimi: asosiy yozuv maydonlari yopiq. 1-qadamdan boshlang.',
+            m2:'✏ Asosiy yozuv rejimi: koʻrinishlar yashirilgan, maydonlarni toʻldirish mumkin.',
+            m3:'✓ Varaq rejimiga qaytdingiz. Koʻrinishlar yana koʻrsatiladi.',
+            question:'Nega shtamp maydonlari belgilanmayapti?',
+            o1:'Asosiy yozuvni tahrirlash rejimi yoqilmagan',
+            o2:'Koʻrinish masshtabi oʻrnatilmagan',
+            o3:'Chizma hali saqlanmagan',
+            w1:'<b>Toʻgʻri.</b> «Редактировать основную надпись» buyrugʻini oching. «Заметка» asbobi boʻlmasa, panelni yoqing: Инструменты → Настройка → Примечания.',
+            w2:'Koʻrinish masshtabi asosiy yozuvga kirishga taʼsir qilmaydi.',
+            w3:'Saqlanmagan chizmada ham asosiy yozuvni tahrirlash mumkin.'
+        }
+    });
+
+    (function () {
+        const stamp = document.getElementById('s12-stamp');
+        const inputs = stamp.querySelectorAll('input');
+        const steps = document.querySelectorAll('#s12 .steps button');
+        let step = 0, ans = '';
+
+        function draw() {
+            const edit = step === 2;
+            stamp.classList.toggle('edit', edit);
+            inputs.forEach(i => i.readOnly = !edit);
+            steps.forEach(b => b.classList.toggle('on', +b.dataset.s === step));
+            // шаги 1 и 2 открывают режим надписи, шаг 3 возвращает лист
+            document.getElementById('s12-mode').textContent = I18N.t('s12', step === 3 ? 'm3' : edit ? 'm2' : 'm1');
+            document.getElementById('s12-why').innerHTML = ans ? I18N.t('s12', ans) : '';
+        }
+
+        steps.forEach(b => b.onclick = () => {
+            b.blur();
+            const s = +b.dataset.s;
+            if (s === 1) step = 2;
+            else if (s === 2 && step === 2) inputs[1].focus();
+            else if (s === 3 && step === 2) step = 3;
+            draw();
+        });
+        document.querySelectorAll('#s12 .q button').forEach(b =>
+            b.addEventListener('click', () => { b.blur(); ans = b.dataset.w; draw(); }));
+        document.addEventListener('langchange', draw);
+        draw();
+    })();
+</script>

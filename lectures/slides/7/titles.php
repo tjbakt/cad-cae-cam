@@ -1,0 +1,22 @@
+<?php
+return [
+    ['Формирование чертежа в SolidWorks', 'SolidWorks dasturida chizmani shakllantirish'],
+    ['Проблемный кейс: чертёж как документ производства', 'Muammoli keys: chizma ishlab chiqarish hujjati sifatida'],
+    ['Двусторонняя ассоциативность', 'Ikki tomonlama assotsiativlik'],
+    ['Шрифты ГОСТ 2.304-81', 'GOST 2.304-81 shriftlari'],
+    ['Шаблоны и форматки ЕСКД', 'ESKD shablonlari va formatlari'],
+    ['Настройка путей в SolidWorks', 'SolidWorks dasturida yoʻllarni sozlash'],
+    ['Новый чертёж и выбор формата', 'Yangi chizma va format tanlash'],
+    ['Построение видов: два пути', 'Koʻrinishlar qurish: ikki usul'],
+    ['Компоновка видов и размеры', 'Koʻrinishlarni joylashtirish va oʻlchamlar'],
+    ['Масштаб вида', 'Koʻrinish masshtabi'],
+    ['Дерево конструирования чертежа', 'Chizmaning konstruksiyalash daraxti'],
+    ['Основная надпись', 'Asosiy yozuv'],
+    ['Удаление видов и зависимости', 'Koʻrinishlarni oʻchirish va bogʻliqliklar'],
+    ['Вспомогательный вид', 'Yordamchi koʻrinish'],
+    ['Проекционный вид и изометрия', 'Proyeksion koʻrinish va izometriya'],
+    ['Многолистовой чертёж', 'Koʻp varaqli chizma'],
+    ['Перенос и копирование видов', 'Koʻrinishlarni koʻchirish va nusxalash'],
+    ['Сохранение и переход к оформлению', 'Saqlash va rasmiylashtirishga oʻtish'],
+    ['Рефлексия «3–2–1» и вопросы', '«3–2–1» refleksiyasi va savollar'],
+];
